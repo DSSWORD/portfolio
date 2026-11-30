@@ -1,0 +1,19 @@
+# DSSWORD 的作品集
+
+这是 DSSWORD 的个人作品集，使用 Astro 和 Tailwind CSS 构建。首页介绍公开项目 Tend。
+
+## 修改内容
+
+- `src/data/personal.json` 保存昵称、简介和 GitHub 链接。
+- `src/data/projects.json` 保存作品介绍和链接。
+- `public/images/` 存放头像和作品截图。
+
+## 本地预览
+
+安装 Node.js 24 后，在仓库目录运行 `npm ci` 和 `npm run dev`，打开终端显示的本地网址。运行 `npm run build` 可以检查发布版本。
+
+## 发布
+
+将更改推送到 GitHub，在仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**，然后在 **Actions → 2. Deploy to GitHub Pages** 点击 **Run workflow**。
+
+项目参考 [Astro Portfolio Theme](https://github.com/MarcusHoltz/astro-portfolio-theme)。[DSSWORD 的 GitHub 主页](https://github.com/DSSWORD)和 [Tend 项目说明](https://github.com/DSSWORD/kuyo-todo-list)提供了首页的公开资料。

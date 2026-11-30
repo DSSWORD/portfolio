@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #10121b;
+  --text: #f4f3ff;
+  --muted: #b6b8c9;
+  --accent: #b9adff;
+  --line: #323543;
+  font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.shell { width: min(calc(100% - 3rem), 68rem); margin-inline: auto; }
+.skip-link { position: fixed; top: -5rem; left: 1rem; z-index: 2; }
+.skip-link:focus { top: 1rem; padding: .75rem 1rem; background: var(--background); }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.header-row, .footer-row { display: flex; align-items: center; justify-content: space-between; }
+.header-row { min-height: 4.25rem; gap: 1.5rem; }
+.wordmark {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+nav, .footer-row { color: var(--muted); font-size: .9rem; }
+nav a:hover, .footer-row a:hover { color: var(--text); }
+
+.profile {
+  display: grid;
+  grid-template-columns: 1fr minmax(14rem, .67fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(3.5rem, 8vw, 6.75rem);
+  border-bottom: 1px solid var(--line);
+}
+.profile-copy { min-width: 0; }
+.profile-role, .project-category { color: var(--accent); font-size: .88rem; font-weight: 600; }
+.profile-role { margin-bottom: .7rem; }
+h1, h2, h3 { text-wrap: balance; font-weight: 700; }
+h1 {
+  font-size: clamp(3.25rem, 8.5vw, 6.65rem);
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+.description { color: var(--muted); font-size: 1rem; line-height: 1.85; }
+.profile-copy .description { max-width: 31em; margin-block: 1.4rem 1.65rem; }
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .65rem 1.15rem;
+  background: #d4ccff;
+  color: #201d33;
+  border-radius: .5rem;
+  font-size: .92rem;
+  font-weight: 650;
+}
+.primary-link:hover { background: #e6e1ff; }
+
+.portrait-stage {
+  display: grid;
+  place-items: center;
+  min-height: 15rem;
+  background: radial-gradient(ellipse closest-side, #313047 0%, transparent 100%);
+}
+.portrait-ring {
+  display: grid;
+  place-items: center;
+  width: clamp(11rem, 20vw, 14rem);
+  aspect-ratio: 1;
+  padding: .55rem;
+  border: 1px solid #74708c;
+  border-radius: 50%;
+}
+.portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #242432;
+}
+
+.projects { padding-block: clamp(2.5rem, 6vw, 4.5rem); scroll-margin-top: 1rem; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.55rem); line-height: 1.2; margin-bottom: 1.4rem; }
+.project-card {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  overflow: hidden;
+  background: #181b27;
+  border: 1px solid #3d4051;
+  border-radius: 1rem;
+}
+.project-preview {
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 2.6vw, 2rem);
+  background: #dcdced;
+  background-image: linear-gradient(135deg, #e5e3f2, #ccd1e3);
+}
+.project-preview:focus-visible { outline-offset: -5px; }
+.project-preview img {
+  width: 100%;
+  height: auto;
+  max-height: 23rem;
+  object-fit: contain;
+  border-radius: .42rem;
+  box-shadow: 0 .6rem 1.6rem #27253a2b;
+}
+.project-copy { align-self: center; padding: clamp(1.5rem, 3.8vw, 3rem); }
+.project-copy h3 { margin: .4rem 0 .8rem; font-size: clamp(2.3rem, 4.1vw, 3.2rem); line-height: 1.1; letter-spacing: -.05em; }
+.project-links { margin-top: 1.35rem; font-size: .91rem; font-weight: 600; }
+.project-links a:first-child { color: var(--accent); }
+.project-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.footer-row { min-height: 4.8rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 2.5rem); }
+  .profile { grid-template-columns: 1fr; gap: 1.6rem; }
+  .portrait-stage { order: -1; min-height: auto; justify-self: start; }
+  .portrait-ring { width: 6rem; padding: .24rem; }
+  .project-card { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
