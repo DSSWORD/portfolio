@@ -7,6 +7,7 @@
       "backgroundImage": "images/tend.png",
       "imageAlt": "Tend 的桌面任务列表界面",
       "link": "https://tendtodo.app/landing/",
+      "sourceLabel": "项目说明",
       "sourceUrl": "https://github.com/DSSWORD/kuyo-todo-list"
     }
   ]
