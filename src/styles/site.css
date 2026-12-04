@@ -46,7 +46,7 @@ nav a:hover, .footer-row a:hover { color: var(--text); }
 .profile-copy { min-width: 0; }
 .profile-role, .project-category { color: var(--accent); font-size: .88rem; font-weight: 600; }
 .profile-role { margin-bottom: .7rem; }
-h1, h2, h3 { text-wrap: balance; font-weight: 700; }
+h1, h2, h3, .project-title { text-wrap: balance; font-weight: 700; }
 h1 {
   font-size: clamp(3.25rem, 8.5vw, 6.65rem);
   line-height: 1;
@@ -92,6 +92,17 @@ h1 {
 
 .projects { padding-block: clamp(2.5rem, 6vw, 4.5rem); scroll-margin-top: 1rem; }
 h2 { font-size: clamp(1.8rem, 3.5vw, 2.55rem); line-height: 1.2; margin-bottom: 1.4rem; }
+.project-group + .project-group { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.project-group-title {
+  color: var(--accent);
+  font-size: 1.25rem;
+  margin-bottom: .9rem;
+}
+.project-group-empty {
+  border-block: 1px solid var(--line);
+  padding-block: 1.3rem;
+  color: var(--muted);
+}
 .project-card {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -117,7 +128,7 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.55rem); line-height: 1.2; margin-bottom: 
   box-shadow: 0 .6rem 1.6rem #27253a2b;
 }
 .project-copy { align-self: center; padding: clamp(1.5rem, 3.8vw, 3rem); }
-.project-copy h3 { margin: .4rem 0 .8rem; font-size: clamp(2.3rem, 4.1vw, 3.2rem); line-height: 1.1; letter-spacing: -.05em; }
+.project-title { margin: .4rem 0 .8rem; font-size: clamp(2.3rem, 4.1vw, 3.2rem); line-height: 1.1; letter-spacing: -.05em; }
 .project-links { margin-top: 1.35rem; font-size: .91rem; font-weight: 600; }
 .project-links a:first-child { color: var(--accent); }
 .project-links a:hover { text-decoration: underline; text-underline-offset: .25em; }

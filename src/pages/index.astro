@@ -5,6 +5,10 @@ import projects from '../data/projects.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const title = `${personal.name} · ${personal.heroRole}`;
+const projectGroups = [
+  { type: 'web', label: '网页' },
+  { type: 'game', label: '游戏' },
+];
 ---
 
 <SiteLayout title={title} description={personal.bio}>
@@ -24,24 +28,36 @@ const title = `${personal.name} · ${personal.heroRole}`;
     </section>
     <section id="projects" class="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">作品</h2>
-      <div class="grid gap-6">
-        {projects.items.map((project) => (
-          <article class="project-card">
-            <a href={project.link} class="project-preview" aria-label={`打开 ${project.title}`}>
-              <img src={base + project.backgroundImage} alt={project.imageAlt} width="2160" height="1350" loading="lazy" />
-            </a>
-            <div class="project-copy">
-              <p class="project-category">{project.category}</p>
-              <h3>{project.title}</h3>
-              <p class="description">{project.description}</p>
-              <div class="project-links flex flex-wrap items-center gap-5">
-                <a href={project.link}>作品官网 <span aria-hidden="true">↗</span></a>
-                <a href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
+      {projectGroups.map(({ type, label }) => {
+        const entries = projects.items.filter((project) => (project.type ?? 'web') === type);
+        return (
+          <section class="project-group" aria-labelledby={`projects-${type}`}>
+            <h3 id={`projects-${type}`} class="project-group-title">{label}</h3>
+            {entries.length > 0 ? (
+              <div class="grid gap-6">
+                {entries.map((project) => (
+                  <article class="project-card">
+                    <a href={project.link} class="project-preview" aria-label={`打开 ${project.title}`}>
+                      <img src={base + project.backgroundImage} alt={project.imageAlt} width="2160" height="1350" loading="lazy" />
+                    </a>
+                    <div class="project-copy">
+                      <p class="project-category">{project.category}</p>
+                      <h4 class="project-title">{project.title}</h4>
+                      <p class="description">{project.description}</p>
+                      <div class="project-links flex flex-wrap items-center gap-5">
+                        <a href={project.link}>作品官网 <span aria-hidden="true">↗</span></a>
+                        <a href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
+            ) : (
+              <p class="project-group-empty">暂无{label}作品。</p>
+            )}
+          </section>
+        );
+      })}
     </section>
   </main>
 </SiteLayout>

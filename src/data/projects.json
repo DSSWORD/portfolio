@@ -2,6 +2,7 @@
   "items": [
     {
       "title": "Tend",
+      "type": "web",
       "category": "个人计划工具",
       "description": "随手记下想法，把它们整理成任务，再放进日历。Tend 在浏览器中保存数据，方便你在同一个地方安排自己的计划。",
       "backgroundImage": "images/tend.png",
