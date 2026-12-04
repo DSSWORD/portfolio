@@ -1,7 +1,11 @@
 {
   "name": "DSSWORD",
-  "heroRole": "个人作品集",
+  "location": "悉尼",
+  "heroRole": "游戏策划 · 游戏开发",
   "bio": "这里收录了我做的网页和游戏，有独立作品，也有和团队一起完成的项目。你可以体验 Tend，或挑一款游戏在浏览器里玩。",
   "photo": "images/dssword.png",
-  "github": "https://github.com/DSSWORD"
+  "github": "https://github.com/DSSWORD",
+  "itch": "https://dsswords.itch.io/",
+  "steam": "https://steamcommunity.com/profiles/76561198835472763/",
+  "email": "gutjz3377@outlook.com"
 }
