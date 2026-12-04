@@ -1,0 +1,52 @@
+---
+import '../styles/site.css';
+import personal from '../data/personal.json';
+
+interface Props {
+  title: string;
+  description: string;
+  section?: 'library';
+}
+
+const { title, description, section } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const onLibrary = section === 'library';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#10121b" />
+    <link rel="icon" href={base + personal.photo} />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="wordmark" href={onLibrary ? base : '#top'} aria-label={`${personal.name} 首页`}>{personal.name}</a>
+        <nav class="flex items-center gap-3 sm:gap-6" aria-label="主导航">
+          <a href={onLibrary ? base + '#projects' : '#projects'}>作品</a>
+          <a href={base + 'library/'} aria-current={onLibrary ? 'page' : undefined}>游戏库</a>
+          <a href={personal.github} lang="en">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="shell footer-row">
+      <span>{personal.name}</span>
+      <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  nav a[aria-current="page"] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .4em;
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import gameData from '../data/games.json';
+import personal from '../data/personal.json';
+
+interface Game {
+  title: string;
+  platform?: string;
+  status?: string;
+  note?: string;
+}
+
+const games: Game[] = gameData;
+const description = '记录我玩过的游戏和游玩感受。';
+---
+
+<SiteLayout title={`游戏库 · ${personal.name}`} description={description} section="library">
+  <main id="main" class="shell library">
+    <h1>游戏库</h1>
+    <p class="description library-intro">{description}</p>
+
+    {games.length ? (
+      <ul class="game-list">
+        {games.map((game) => (
+          <li class="game">
+            <h2>{game.title}</h2>
+            {(game.platform || game.status) && (
+              <p class="game-meta">{[game.platform, game.status].filter(Boolean).join(' · ')}</p>
+            )}
+            {game.note && <p class="description game-note">{game.note}</p>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="empty-shelf">
+        <span class="cartridge" aria-hidden="true"></span>
+        <p>还没有收录游戏。</p>
+      </div>
+    )}
+  </main>
+</SiteLayout>
+
+<style>
+  .library {
+    min-height: calc(100svh - 9.1rem);
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+  .library h1 {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    letter-spacing: -.055em;
+  }
+  .library-intro { margin: 1.1rem 0 clamp(2rem, 5vw, 3.5rem); }
+
+  .empty-shelf {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1.5rem;
+    min-height: clamp(13rem, 28vw, 18rem);
+    padding: 2rem 1rem;
+    color: var(--muted);
+    background: radial-gradient(ellipse at 50% 40%, #272435, #181b27 60%);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+  .cartridge {
+    position: relative;
+    width: 3.9rem;
+    height: 4.55rem;
+    border: 1px solid #9e92c4;
+    border-radius: .4rem .72rem .4rem .4rem;
+    background: linear-gradient(140deg, #514963, #312d42);
+    box-shadow: inset -.2rem -.2rem 0 #292535, .3rem .4rem 0 #15151e;
+    transform: rotate(-7deg);
+  }
+  .cartridge::before, .cartridge::after {
+    position: absolute;
+    content: '';
+  }
+  .cartridge::before {
+    inset: .7rem .52rem 1.05rem;
+    border: 1px solid #9888b1;
+    border-radius: .18rem;
+    background: linear-gradient(145deg, #847897 48%, #746985 48% 66%, #655b77 66%);
+  }
+  .cartridge::after {
+    bottom: .3rem;
+    left: 26%;
+    width: 48%;
+    height: .4rem;
+    background: repeating-linear-gradient(90deg, #a99bba 0 2px, transparent 2px 4px);
+  }
+
+  .game-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: 1rem;
+  }
+  .game {
+    padding: clamp(1.4rem, 3vw, 2rem);
+    background: #181b27;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .game h2 { margin: 0; font-size: 1.55rem; }
+  .game-meta { margin-top: .5rem; color: var(--accent); font-size: .9rem; }
+  .game-note { margin-top: 1rem; }
+</style>

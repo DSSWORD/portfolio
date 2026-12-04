@@ -6,6 +6,7 @@
 
 - `src/data/personal.json` 保存昵称、简介和 GitHub 链接。
 - `src/data/projects.json` 保存作品介绍和链接。
+- `src/data/games.json` 保存游戏库，按填写顺序展示。收录第一款时，把 `[]` 改为 `[{ "title": "游戏名" }]`，也可填写 `platform`（平台）、`status`（游玩状态）和 `note`（感想）。
 - `public/images/` 存放头像和作品截图。
 
 ## 本地预览
