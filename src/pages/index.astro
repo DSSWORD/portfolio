@@ -34,19 +34,27 @@ const projectGroups = [
           <section class="project-group" aria-labelledby={`projects-${type}`}>
             <h3 id={`projects-${type}`} class="project-group-title">{label}</h3>
             {entries.length > 0 ? (
-              <div class="grid gap-6">
+              <div class:list={['grid gap-6', { 'game-projects': type === 'game' }]}>
                 {entries.map((project) => (
                   <article class="project-card">
                     <a href={project.link} class="project-preview" aria-label={`打开 ${project.title}`}>
-                      <img src={base + project.backgroundImage} alt={project.imageAlt} width="2160" height="1350" loading="lazy" />
+                      <img
+                        src={base + project.backgroundImage}
+                        alt={project.imageAlt}
+                        width={project.imageWidth}
+                        height={project.imageHeight}
+                        loading="lazy"
+                      />
                     </a>
                     <div class="project-copy">
                       <p class="project-category">{project.category}</p>
                       <h4 class="project-title">{project.title}</h4>
                       <p class="description">{project.description}</p>
                       <div class="project-links flex flex-wrap items-center gap-5">
-                        <a href={project.link}>作品官网 <span aria-hidden="true">↗</span></a>
-                        <a href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
+                        <a href={project.link}>{project.linkLabel ?? '作品官网'} <span aria-hidden="true">↗</span></a>
+                        {project.sourceUrl && (
+                          <a href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
+                        )}
                       </div>
                     </div>
                   </article>

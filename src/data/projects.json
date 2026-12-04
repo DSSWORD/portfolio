@@ -6,10 +6,72 @@
       "category": "个人计划工具",
       "description": "随手记下想法，把它们整理成任务，再放进日历。Tend 在浏览器中保存数据，方便你在同一个地方安排自己的计划。",
       "backgroundImage": "images/tend.png",
+      "imageWidth": 2160,
+      "imageHeight": 1350,
       "imageAlt": "Tend 的桌面任务列表界面",
       "link": "https://tendtodo.app/landing/",
       "sourceLabel": "项目说明",
       "sourceUrl": "https://github.com/DSSWORD/kuyo-todo-list"
+    },
+    {
+      "title": "BIOROVER",
+      "type": "game",
+      "category": "科幻解谜 · 合作作品",
+      "description": "火星殖民地早已废弃，你是一台仍在运转的探测车。用车载相机观察地形，循着沙丘间传来的熟悉信号寻找源头。",
+      "backgroundImage": "images/games/biorover.webp",
+      "imageWidth": 630,
+      "imageHeight": 500,
+      "imageAlt": "BIOROVER 封面上的颗粒状兽首和火星探索字样",
+      "linkLabel": "在 itch.io 游玩",
+      "link": "https://tosatxu.itch.io/biorover"
+    },
+    {
+      "title": "The Marionette",
+      "type": "game",
+      "category": "炼金模拟 · 负责程序",
+      "description": "经营一家炼金小店，替前来求助的客人唤回逝去的亲人。从挑选材料到控制火候，最后喂下多少药水也由你决定。",
+      "backgroundImage": "images/games/the-marionette.webp",
+      "imageWidth": 630,
+      "imageHeight": 500,
+      "imageAlt": "The Marionette 封面上被烛火照亮的人偶",
+      "linkLabel": "在 itch.io 游玩",
+      "link": "https://dsswords.itch.io/the-marionette"
+    },
+    {
+      "title": "Death Daisy",
+      "type": "game",
+      "category": "太空生存射击 · 合作作品",
+      "description": "转动舰炮，击碎四面八方涌来的小行星。积累经验、升级飞船，看看自己能在下一波乱石中撑多久。",
+      "backgroundImage": "images/games/death-daisy.webp",
+      "imageWidth": 966,
+      "imageHeight": 835,
+      "imageAlt": "Death Daisy 的像素飞船和星空",
+      "linkLabel": "在 itch.io 游玩",
+      "link": "https://dsswords.itch.io/death-daisy"
+    },
+    {
+      "title": "Grid Snake",
+      "type": "game",
+      "category": "复古街机",
+      "description": "带着贪吃蛇在方格间转弯觅食。每吃下一口，蛇身就长一截，给下一次转弯留下的空间也更少。",
+      "backgroundImage": "images/games/grid-snake.webp",
+      "imageWidth": 920,
+      "imageHeight": 920,
+      "imageAlt": "Grid Snake 的霓虹蛇身和苹果",
+      "linkLabel": "在 itch.io 游玩",
+      "link": "https://dsswords.itch.io/grid-snake"
+    },
+    {
+      "title": "Stellar Haven",
+      "type": "game",
+      "category": "太空叙事冒险",
+      "description": "作为舰长，你肩负着一个物种延续下去的希望。航程中的每次抉择，都可能让故事走向不同的结局。",
+      "backgroundImage": "images/games/stellar-haven.webp",
+      "imageWidth": 1000,
+      "imageHeight": 667,
+      "imageAlt": "Stellar Haven 的飞船亮着橙色引擎驶向星系",
+      "linkLabel": "在 itch.io 游玩",
+      "link": "https://dsswords.itch.io/stellar-haven"
     }
   ]
 }

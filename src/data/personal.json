@@ -1,7 +1,7 @@
 {
   "name": "DSSWORD",
   "heroRole": "个人作品集",
-  "bio": "这里收录了我的个人项目。你可以了解每个作品的用途，也可以到 GitHub 阅读项目说明。",
+  "bio": "这里收录了我做的网页和游戏，有独立作品，也有和团队一起完成的项目。你可以体验 Tend，或挑一款游戏在浏览器里玩。",
   "photo": "images/dssword.png",
   "github": "https://github.com/DSSWORD"
 }

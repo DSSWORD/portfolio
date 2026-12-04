@@ -132,6 +132,37 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.55rem); line-height: 1.2; margin-bottom: 
 .project-links { margin-top: 1.35rem; font-size: .91rem; font-weight: 600; }
 .project-links a:first-child { color: var(--accent); }
 .project-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.game-projects {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+}
+.game-projects .project-card { display: flex; flex-direction: column; }
+.game-projects .project-preview {
+  position: relative;
+  padding: 0;
+  aspect-ratio: 315 / 250;
+  background: #11131b;
+  border-bottom: 1px solid var(--line);
+}
+.game-projects .project-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.game-projects .project-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-self: stretch;
+  padding: clamp(1.25rem, 2vw, 1.65rem);
+}
+.game-projects .project-title {
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  letter-spacing: -.035em;
+}
+.game-projects .project-links { margin-top: auto; padding-top: 1.25rem; }
 .footer-row { min-height: 4.8rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 700px) {
