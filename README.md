@@ -5,7 +5,7 @@
 ## 修改内容
 
 - `src/data/personal.json` 保存个人介绍、社交链接、技能和项目经历。
-- `src/data/projects.json` 保存自己制作的作品。`type` 填 `web` 会展示在「网页」，填 `game` 会展示在「游戏」。
+- `src/data/projects.json` 保存自己制作的作品。`type` 填 `web` 会展示在「网页」，填 `game` 会展示在「游戏」。游戏填写 `slug` 和 `details` 后，作品卡片会链接到独立详情页。
 - `src/data/steam-games.json` 保存 Steam 游戏和已核实的累计游玩时长，封面存放在 `public/images/steam/`。时长以 `updatedAt` 的采集日期为准，页面按时长从高到低展示。
 - `src/data/games.json` 保存手动填写的游戏记录。收录第一款时，把 `[]` 改为 `[{ "title": "游戏名" }]`，也可填写 `platform`（平台）、`status`（游玩状态）和 `note`（感想）。
 - `public/images/` 存放头像和作品截图。

@@ -30,30 +30,49 @@ const projectGroups = [
             <h2 id={`projects-${type}`} class="project-group-title">{label}</h2>
             {entries.length > 0 ? (
               <div class:list={['grid gap-6', { 'game-projects': type === 'game' }]}>
-                {entries.map((project) => (
-                  <article class="project-card">
-                    <a href={project.link} class="project-preview" aria-label={`打开 ${project.title}`}>
-                      <img
-                        src={base + project.backgroundImage}
-                        alt={project.imageAlt}
-                        width={project.imageWidth}
-                        height={project.imageHeight}
-                        loading="lazy"
-                      />
-                    </a>
-                    <div class="project-copy">
-                      <p class="project-category">{project.category}</p>
-                      <h3 class="project-title">{project.title}</h3>
-                      <p class="description">{project.description}</p>
-                      <div class="project-links flex flex-wrap items-center gap-5">
-                        <a href={project.link}>{project.linkLabel ?? '作品官网'} <span aria-hidden="true">↗</span></a>
-                        {project.sourceUrl && (
-                          <a href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
+                {entries.map((project) => {
+                  const detailHref = type === 'game' && project.slug && project.details
+                    ? `${base}projects/${project.slug}/`
+                    : undefined;
+                  const Card = detailHref ? 'a' : 'article';
+                  const Preview = detailHref ? 'div' : 'a';
+                  return (
+                    <Card
+                      class="project-card"
+                      href={detailHref}
+                      aria-label={detailHref ? `查看 ${project.title} 详情` : undefined}
+                    >
+                      <Preview
+                        class="project-preview"
+                        href={detailHref ? undefined : project.link}
+                        aria-label={detailHref ? undefined : `打开 ${project.title}`}
+                      >
+                        <img
+                          src={base + project.backgroundImage}
+                          alt={project.imageAlt}
+                          width={project.imageWidth}
+                          height={project.imageHeight}
+                          loading="lazy"
+                        />
+                      </Preview>
+                      <div class="project-copy">
+                        <p class="project-category">{project.category}</p>
+                        <h3 class="project-title">{project.title}</h3>
+                        <p class="description">{project.description}</p>
+                        {detailHref ? (
+                          <span class="project-links detail-label">查看详情 <span aria-hidden="true">→</span></span>
+                        ) : (
+                          <div class="project-links flex flex-wrap items-center gap-5">
+                            <a href={project.link}>{project.linkLabel ?? '作品官网'} <span aria-hidden="true">↗</span></a>
+                            {project.sourceUrl && (
+                              <a href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
+                            )}
+                          </div>
                         )}
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </Card>
+                  );
+                })}
               </div>
             ) : (
               <p class="project-group-empty">暂无{label}作品。</p>
@@ -97,5 +116,14 @@ const projectGroups = [
 
   .project-group-title {
     scroll-margin-top: 1rem;
+  }
+
+  a.project-card:hover,
+  a.project-card:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .detail-label {
+    color: var(--accent);
   }
 </style>

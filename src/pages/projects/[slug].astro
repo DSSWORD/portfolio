@@ -1,0 +1,255 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import personal from '../../data/personal.json';
+import projects from '../../data/projects.json';
+
+interface GameDetails {
+  platform: string;
+  engine?: string;
+  role: string;
+  team?: string;
+  jam?: { name: string; url: string };
+  gameplay: string[];
+  controls?: { input: string; action: string }[];
+  collaborators?: { name: string; role?: string }[];
+  links?: { label: string; url: string }[];
+  screenshots?: { image: string; width: number; height: number; alt: string }[];
+}
+
+interface Project {
+  type: string;
+  title: string;
+  slug?: string;
+  status?: string;
+  category: string;
+  description: string;
+  backgroundImage: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  link: string;
+  details?: GameDetails;
+}
+
+interface Props {
+  project: Project & { slug: string; details: GameDetails };
+}
+
+export function getStaticPaths() {
+  const entries: Project[] = projects.items;
+  return entries.flatMap((project) => {
+    const { slug, details } = project;
+    if (project.type !== 'game' || !slug || !details) return [];
+    return [{ params: { slug }, props: { project: { ...project, slug, details } } }];
+  });
+}
+
+const { project } = Astro.props;
+const { details } = project;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const genre = project.category.split(' · ')[0];
+const hero = details.screenshots?.[0] ?? {
+  image: project.backgroundImage,
+  width: project.imageWidth,
+  height: project.imageHeight,
+  alt: project.imageAlt,
+};
+const gallery = details.screenshots?.slice(1) ?? [];
+---
+
+<SiteLayout title={`${project.title} · ${personal.name}`} description={project.description} section="projects">
+  <main id="main" class="shell game-detail">
+    <a class="back-link" href={base + 'projects/#projects-game'}>
+      <span aria-hidden="true">←</span> 返回作品集
+    </a>
+
+    <header class="game-intro">
+      <div class="game-title">
+        <h1>{project.title}</h1>
+        {project.status && <span class="release-status">{project.status}</span>}
+      </div>
+      <p class="description">{project.description}</p>
+    </header>
+
+    <figure class="game-cover">
+      <img
+        src={base + hero.image}
+        alt={hero.alt}
+        width={hero.width}
+        height={hero.height}
+        fetchpriority="high"
+      />
+    </figure>
+
+    <dl class="game-facts" aria-label="项目信息">
+      {details.engine && <div><dt>引擎</dt><dd>{details.engine}</dd></div>}
+      <div><dt>平台</dt><dd>{details.platform}</dd></div>
+      <div><dt>类型</dt><dd>{genre}</dd></div>
+      <div><dt>我的角色</dt><dd>{details.role}</dd></div>
+      {details.team && <div><dt>团队规模</dt><dd>{details.team}</dd></div>}
+      {details.jam && (
+        <div>
+          <dt>Game Jam</dt>
+          <dd><a href={details.jam.url}>{details.jam.name} <span aria-hidden="true">↗</span></a></dd>
+        </div>
+      )}
+    </dl>
+
+    <div class="game-actions">
+      <a class="primary-link" href={project.link}>
+        在 itch.io 试玩 <span aria-hidden="true">↗</span>
+      </a>
+      {details.links?.map(({ label, url }) => (
+        <a class="secondary-link" href={url}>{label} <span aria-hidden="true">↗</span></a>
+      ))}
+    </div>
+
+    <section class="detail-panel" aria-labelledby="gameplay-title">
+      <h2 id="gameplay-title">核心玩法</h2>
+      <ul class="gameplay-list">
+        {details.gameplay.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    {details.controls?.length ? (
+      <section class="detail-panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">操作方式</h2>
+        <dl class="control-list">
+          {details.controls.map(({ input, action }) => (
+            <div><dt><kbd>{input}</kbd></dt><dd>{action}</dd></div>
+          ))}
+        </dl>
+      </section>
+    ) : null}
+
+    {details.collaborators?.length ? (
+      <section class="detail-panel" aria-labelledby="credits-title">
+        <h2 id="credits-title">制作成员</h2>
+        <ul class="credit-list">
+          {details.collaborators.map(({ name, role }) => (
+            <li>
+              <span>{name}</span>
+              {role && <small>{role}</small>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null}
+
+    {gallery.length > 0 && (
+      <section class="detail-panel" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">游戏截图</h2>
+        <ul class="game-gallery">
+          {gallery.map(({ image, width, height, alt }) => (
+            <li>
+              <img src={base + image} alt={alt} width={width} height={height} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </main>
+</SiteLayout>
+
+<style>
+  .game-detail { padding-block: clamp(1.6rem, 5vw, 3rem) clamp(3rem, 7vw, 5rem); }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .back-link:hover { color: var(--text); }
+  .game-intro { margin-block: 1.4rem 1.55rem; }
+  .game-title { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
+  .game-title h1 {
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+  }
+  .release-status {
+    padding: .2rem .58rem;
+    color: var(--accent);
+    background: #242138;
+    border: 1px solid #3b3552;
+    border-radius: .45rem;
+    font-size: .8rem;
+    white-space: nowrap;
+  }
+  .game-intro p { margin-top: .75rem; max-width: 48rem; }
+
+  .game-cover {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    margin: 0;
+    height: clamp(15rem, 51vw, 32rem);
+    background: radial-gradient(ellipse at center, #29263b, #12131e 75%);
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+  }
+  .game-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .game-facts, .detail-panel {
+    background: #181b27;
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    padding: clamp(1.1rem, 3.2vw, 1.75rem);
+  }
+  .game-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    margin-top: 1.15rem;
+  }
+  .game-facts dt { color: var(--muted); font-size: .82rem; }
+  .game-facts dd { margin-top: .3rem; overflow-wrap: anywhere; }
+  .game-facts a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+  .game-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block: 1.15rem .75rem; }
+  .secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    padding: .65rem .9rem;
+    font-size: .92rem;
+    font-weight: 600;
+  }
+  .secondary-link:hover { border-color: var(--accent); }
+  .detail-panel { margin-top: 1.1rem; }
+  .detail-panel h2 { margin-bottom: .8rem; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .gameplay-list, .control-list, .credit-list { color: var(--muted); line-height: 1.75; }
+  .gameplay-list { list-style: disc; padding-left: 1.25em; }
+  .gameplay-list li + li { margin-top: .42rem; }
+  .gameplay-list li::marker { color: var(--accent); }
+  .control-list, .credit-list { display: grid; gap: .55rem 1.5rem; }
+  .control-list > div, .credit-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .65rem; }
+  .control-list kbd {
+    padding: .14rem .35rem;
+    border: 1px solid var(--line);
+    border-radius: .3rem;
+    color: var(--text);
+    font: inherit;
+    font-size: .87rem;
+  }
+  .credit-list span { color: var(--text); overflow-wrap: anywhere; }
+  .credit-list small { font-size: .84rem; }
+  .game-gallery {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .game-gallery img { width: 100%; height: auto; border-radius: .55rem; }
+
+  @media (max-width: 620px) {
+    .game-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

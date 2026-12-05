@@ -16,6 +16,8 @@
     {
       "title": "BIOROVER",
       "type": "game",
+      "slug": "biorover",
+      "status": "已发布",
       "category": "科幻解谜 · 合作作品",
       "description": "火星殖民地早已废弃，你是一台仍在运转的探测车。用车载相机观察地形，循着沙丘间传来的熟悉信号寻找源头。",
       "backgroundImage": "images/games/biorover.webp",
@@ -23,11 +25,37 @@
       "imageHeight": 500,
       "imageAlt": "BIOROVER 封面上的颗粒状兽首和火星探索字样",
       "linkLabel": "在 itch.io 游玩",
-      "link": "https://tosatxu.itch.io/biorover"
+      "link": "https://tosatxu.itch.io/biorover",
+      "details": {
+        "platform": "浏览器（HTML5）",
+        "engine": "Unity",
+        "role": "共同制作",
+        "team": "3 人",
+        "jam": {
+          "name": "MACS/MAGE Jam Finale 2026",
+          "url": "https://itch.io/jam/macsmage-jam-2026/rate/4491567"
+        },
+        "gameplay": [
+          "你操控一台使用有机计算系统的火星探测车。在废弃的殖民地，一道似曾相识的信号从沙丘深处传来。循着线索找到源头，看看火星是否还留有人类的踪迹。",
+          "转动探测车，用车载相机查看前方，也可以用铲子摄取脚下的东西。一次游玩约 10–15 分钟。"
+        ],
+        "controls": [
+          { "input": "屏幕方向按钮", "action": "前进或转向" },
+          { "input": "相机按钮", "action": "查看前方" },
+          { "input": "铲子按钮", "action": "摄取探测车当前位置的东西" }
+        ],
+        "collaborators": [
+          { "name": "DSSWORDS" },
+          { "name": "TosatXu" },
+          { "name": "AizWar" }
+        ]
+      }
     },
     {
       "title": "The Marionette",
       "type": "game",
+      "slug": "the-marionette",
+      "status": "已发布",
       "category": "炼金模拟 · 负责程序",
       "description": "经营一家炼金小店，替前来求助的客人唤回逝去的亲人。从挑选材料到控制火候，最后喂下多少药水也由你决定。",
       "backgroundImage": "images/games/the-marionette.webp",
@@ -35,11 +63,52 @@
       "imageHeight": 500,
       "imageAlt": "The Marionette 封面上被烛火照亮的人偶",
       "linkLabel": "在 itch.io 游玩",
-      "link": "https://dsswords.itch.io/the-marionette"
+      "link": "https://dsswords.itch.io/the-marionette",
+      "details": {
+        "platform": "浏览器（HTML5）",
+        "engine": "Unity",
+        "role": "程序开发",
+        "team": "4 人",
+        "jam": {
+          "name": "MQ REANIMATE Game Jam",
+          "url": "https://itch.io/jam/mq-reanimate-game-jam/rate/4754751"
+        },
+        "gameplay": [
+          "客人来到你的炼金小店，希望再次见到逝去的亲人。读完对话后，你要选择材料，用机器调制药水。",
+          "从掌握火候到把握倒药时机，每一步都要亲手完成。最后让逝者服下合适的药量。"
+        ],
+        "controls": [
+          { "input": "鼠标拖拽", "action": "移动材料并操作炼金机器" },
+          { "input": "鼠标左键", "action": "确认时机或倒药" },
+          { "input": "空格", "action": "继续对话" }
+        ],
+        "collaborators": [
+          { "name": "DSSWORDS", "role": "程序" },
+          { "name": "TosatXu", "role": "设计" },
+          { "name": "leviofliccat", "role": "美术" },
+          { "name": "bunchofrandomletters", "role": "音乐与音效" }
+        ],
+        "screenshots": [
+          {
+            "image": "images/games/screenshots/the-marionette.webp",
+            "width": 1253,
+            "height": 701,
+            "alt": "一位母亲在炼金店里向玩家求助的对话画面"
+          },
+          {
+            "image": "images/games/screenshots/the-marionette-2.webp",
+            "width": 1246,
+            "height": 701,
+            "alt": "放着炼金材料、坩埚和配方卷轴的操作界面"
+          }
+        ]
+      }
     },
     {
       "title": "Death Daisy",
       "type": "game",
+      "slug": "death-daisy",
+      "status": "已发布",
       "category": "太空生存射击 · 合作作品",
       "description": "转动舰炮，击碎四面八方涌来的小行星。积累经验、升级飞船，看看自己能在下一波乱石中撑多久。",
       "backgroundImage": "images/games/death-daisy.webp",
@@ -47,11 +116,36 @@
       "imageHeight": 835,
       "imageAlt": "Death Daisy 的像素飞船和星空",
       "linkLabel": "在 itch.io 游玩",
-      "link": "https://dsswords.itch.io/death-daisy"
+      "link": "https://dsswords.itch.io/death-daisy",
+      "details": {
+        "platform": "浏览器（HTML5）",
+        "engine": "Unity",
+        "role": "共同制作",
+        "team": "3 人",
+        "jam": {
+          "name": "MACS/MAGE Jam Finale 2026",
+          "url": "https://itch.io/jam/macsmage-jam-2026/rate/4493848"
+        },
+        "gameplay": [
+          "在太空中转动舰炮，击碎靠近的小行星。击碎岩石能获得经验，升级后可以选择随机出现的强化。",
+          "遇到稀有的 Lucky Daisy 时，还能额外拿到随机升级。活得越久，就有越多机会刷新自己的最高分。"
+        ],
+        "controls": [
+          { "input": "A / D", "action": "转动舰炮" },
+          { "input": "长按空格", "action": "持续射击" }
+        ],
+        "collaborators": [
+          { "name": "DSSWORDS" },
+          { "name": "joshuadmartin" },
+          { "name": "TosatXu" }
+        ]
+      }
     },
     {
       "title": "Grid Snake",
       "type": "game",
+      "slug": "grid-snake",
+      "status": "已发布",
       "category": "复古街机",
       "description": "带着贪吃蛇在方格间转弯觅食。每吃下一口，蛇身就长一截，给下一次转弯留下的空间也更少。",
       "backgroundImage": "images/games/grid-snake.webp",
@@ -59,11 +153,22 @@
       "imageHeight": 920,
       "imageAlt": "Grid Snake 的霓虹蛇身和苹果",
       "linkLabel": "在 itch.io 游玩",
-      "link": "https://dsswords.itch.io/grid-snake"
+      "link": "https://dsswords.itch.io/grid-snake",
+      "details": {
+        "platform": "浏览器（HTML5）",
+        "role": "独立开发",
+        "team": "个人作品",
+        "gameplay": [
+          "在发光的方格里引导贪吃蛇觅食。每吃到一份食物，蛇身就长一截，可用的转弯空间也跟着变小。",
+          "随着蛇身越来越长，你得提早规划路线，给自己留下下一次转弯的空间。"
+        ]
+      }
     },
     {
       "title": "Stellar Haven",
       "type": "game",
+      "slug": "stellar-haven",
+      "status": "已发布",
       "category": "太空叙事冒险",
       "description": "作为舰长，你肩负着一个物种延续下去的希望。航程中的每次抉择，都可能让故事走向不同的结局。",
       "backgroundImage": "images/games/stellar-haven.webp",
@@ -71,7 +176,22 @@
       "imageHeight": 667,
       "imageAlt": "Stellar Haven 的飞船亮着橙色引擎驶向星系",
       "linkLabel": "在 itch.io 游玩",
-      "link": "https://dsswords.itch.io/stellar-haven"
+      "link": "https://dsswords.itch.io/stellar-haven",
+      "details": {
+        "platform": "浏览器（HTML5）",
+        "role": "独立开发",
+        "team": "个人作品",
+        "gameplay": [
+          "在这部太空视觉小说里，你以舰长的身份做决定。整段航程牵系着一个物种能否延续。",
+          "故事有多个结局。一次游玩可以看到一条故事线，重玩时选不同的选项，就能探索其他走向。"
+        ],
+        "links": [
+          {
+            "label": "开发日志",
+            "url": "https://dsswords.itch.io/stellar-haven/devlog/1110440/stellar-haven"
+          }
+        ]
+      }
     }
   ]
 }
