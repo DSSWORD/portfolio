@@ -1,10 +1,10 @@
 # DSSWORD 的作品集
 
-这是 DSSWORD 的个人作品集，使用 Astro 和 Tailwind CSS 构建。首页介绍公开项目 Tend。
+这是 DSSWORD 的个人作品集，使用 Astro 和 Tailwind CSS 构建。首页链接到作品集、博客、游戏库和调研。
 
 ## 修改内容
 
-- `src/data/personal.json` 保存昵称、简介和 GitHub 链接。
+- `src/data/personal.json` 保存个人介绍、社交链接、技能和项目经历。
 - `src/data/projects.json` 保存自己制作的作品。`type` 填 `web` 会展示在「网页」，填 `game` 会展示在「游戏」。
 - `src/data/games.json` 保存游戏库，按填写顺序展示。收录第一款时，把 `[]` 改为 `[{ "title": "游戏名" }]`，也可填写 `platform`（平台）、`status`（游玩状态）和 `note`（感想）。
 - `public/images/` 存放头像和作品截图。

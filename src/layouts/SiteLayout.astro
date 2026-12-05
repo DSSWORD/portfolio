@@ -5,12 +5,17 @@ import personal from '../data/personal.json';
 interface Props {
   title: string;
   description: string;
-  section?: 'library';
+  section?: 'projects' | 'blog' | 'library' | 'research';
 }
 
 const { title, description, section } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const onLibrary = section === 'library';
+const sections = [
+  { path: 'projects', label: '作品集' },
+  { path: 'blog', label: '博客' },
+  { path: 'library', label: '游戏库' },
+  { path: 'research', label: '调研' },
+];
 ---
 
 <!doctype html>
@@ -27,10 +32,11 @@ const onLibrary = section === 'library';
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="site-header">
       <div class="shell header-row">
-        <a class="wordmark" href={onLibrary ? base : '#top'} aria-label={`${personal.name} 首页`}>{personal.name}</a>
-        <nav class="flex items-center gap-3 sm:gap-6" aria-label="主导航">
-          <a href={onLibrary ? base + '#projects' : '#projects'}>作品</a>
-          <a href={base + 'library/'} aria-current={onLibrary ? 'page' : undefined}>游戏库</a>
+        <a class="wordmark" href={base} aria-label={`${personal.name} 首页`}>{personal.name}</a>
+        <nav class="site-nav" aria-label="主导航">
+          {sections.map(({ path, label }) => (
+            <a href={`${base}${path}/`} aria-current={section === path ? 'page' : undefined}>{label}</a>
+          ))}
           <a href={personal.github} lang="en">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -44,9 +50,22 @@ const onLibrary = section === 'library';
 </html>
 
 <style>
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(.65rem, 2vw, 1.5rem);
+  }
+
+  .site-nav a { white-space: nowrap; }
+
   nav a[aria-current="page"] {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: .4em;
+  }
+
+  @media (max-width: 520px) {
+    .header-row { flex-wrap: wrap; gap: .8rem; padding-block: .85rem; }
+    .site-nav { width: 100%; justify-content: space-between; }
   }
 </style>

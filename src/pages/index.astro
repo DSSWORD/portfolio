@@ -3,12 +3,29 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import personal from '../data/personal.json';
 import projects from '../data/projects.json';
+import gameLibrary from '../data/games.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const title = `${personal.name} · ${personal.heroRole}`;
-const projectGroups = [
-  { type: 'web', label: '网页' },
-  { type: 'game', label: '游戏' },
+const gameProjects = projects.items.filter(({ type }) => type === 'game');
+const featured = gameProjects.find(({ title }) => title === 'Stellar Haven') ?? gameProjects[0] ?? projects.items[0];
+const sections = [
+  {
+    id: 'projects-game',
+    path: 'projects',
+    title: '作品集',
+    description: '我参与开发的游戏与网页',
+    summary: `${gameProjects.length} 款游戏 · ${projects.items.length - gameProjects.length} 个网页`,
+    cover: featured?.backgroundImage,
+  },
+  { path: 'blog', title: '博客', description: '开发笔记和作品复盘', summary: '暂无文章' },
+  {
+    path: 'library',
+    title: '游戏库',
+    description: '我玩过的游戏和游玩感受',
+    summary: gameLibrary.length ? `${gameLibrary.length} 款游戏` : '暂无游戏记录',
+  },
+  { path: 'research', title: '调研', description: '玩家研究和游戏设计调研', summary: '暂无调研项目' },
 ];
 ---
 
@@ -28,7 +45,7 @@ const projectGroups = [
         <p class="profile-role">{personal.heroRole}</p>
         <p class="description">{personal.bio}</p>
         <ProfileLinks />
-        <a class="primary-link" href="#projects">查看作品 <span aria-hidden="true">↓</span></a>
+        <a class="primary-link" href={base + 'projects/'}>查看作品 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="portrait-stage">
         <div class="portrait-ring">
@@ -36,46 +53,112 @@ const projectGroups = [
         </div>
       </div>
     </section>
-    <section id="projects" class="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">作品</h2>
-      {projectGroups.map(({ type, label }) => {
-        const entries = projects.items.filter((project) => (project.type ?? 'web') === type);
-        return (
-          <section class="project-group" aria-labelledby={`projects-${type}`}>
-            <h3 id={`projects-${type}`} class="project-group-title">{label}</h3>
-            {entries.length > 0 ? (
-              <div class:list={['grid gap-6', { 'game-projects': type === 'game' }]}>
-                {entries.map((project) => (
-                  <article class="project-card">
-                    <a href={project.link} class="project-preview" aria-label={`打开 ${project.title}`}>
-                      <img
-                        src={base + project.backgroundImage}
-                        alt={project.imageAlt}
-                        width={project.imageWidth}
-                        height={project.imageHeight}
-                        loading="lazy"
-                      />
-                    </a>
-                    <div class="project-copy">
-                      <p class="project-category">{project.category}</p>
-                      <h4 class="project-title">{project.title}</h4>
-                      <p class="description">{project.description}</p>
-                      <div class="project-links flex flex-wrap items-center gap-5">
-                        <a href={project.link}>{project.linkLabel ?? '作品官网'} <span aria-hidden="true">↗</span></a>
-                        {project.sourceUrl && (
-                          <a href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <p class="project-group-empty">暂无{label}作品。</p>
-            )}
-          </section>
-        );
-      })}
+    <section id="projects" class="home-sections" aria-label="网站栏目">
+      {sections.map(({ id, path, title, description, summary, cover }) => (
+        <a id={id} class="section-card" href={`${base}${path}/`}>
+          {cover && <img class="section-cover" src={base + cover} alt="" loading="lazy" />}
+          <div class="section-card-copy">
+            <h2>{title}</h2>
+            <span class="section-arrow" aria-hidden="true">→</span>
+            <p>{description}</p>
+            <small>{summary}</small>
+          </div>
+        </a>
+      ))}
+    </section>
+    <section class="home-about" aria-label="技能和经历">
+      <div class="about-panel">
+        <h2>技能与引擎</h2>
+        <ul class="skill-list">
+          {personal.skills.map((skill) => <li>{skill}</li>)}
+        </ul>
+      </div>
+      <div class="about-panel">
+        <h2>项目经历</h2>
+        <ul class="experience-list">
+          {personal.experience.map(({ project, role, detail }) => (
+            <li>
+              <h3>{project} <span>{role}</span></h3>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   </main>
 </SiteLayout>
+
+<style>
+  .profile { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+  .home-sections, .home-about { display: grid; gap: 1rem; }
+  .home-sections {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: clamp(1.75rem, 4vw, 3rem);
+    scroll-margin-top: 1rem;
+  }
+  .section-card, .about-panel {
+    background: #181b27;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+  .section-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 15.5rem;
+    overflow: hidden;
+    transition: border-color .18s ease, background .18s ease;
+    scroll-margin-top: 1rem;
+  }
+  .section-card:hover, .section-card:focus-visible {
+    border-color: var(--accent);
+    background: #1f2131;
+  }
+  .section-cover {
+    width: 100%;
+    height: 7.25rem;
+    object-fit: cover;
+    object-position: center 54%;
+    background: #10121b;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-card-copy {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.2rem 1.25rem;
+  }
+  .section-card h2, .about-panel h2 { color: var(--text); font-size: 1.25rem; }
+  .section-card h2 { margin: 0 1.8rem .55rem 0; }
+  .section-arrow { position: absolute; right: 1.25rem; top: 1rem; color: var(--accent); font-size: 1.3rem; }
+  .section-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+  .section-card small { margin-top: auto; padding-top: .8rem; color: var(--muted); font-size: .8rem; }
+  .home-about { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 1.3rem clamp(2.5rem, 6vw, 4.5rem); }
+  .about-panel { padding: clamp(1.25rem, 3vw, 1.75rem); }
+  .about-panel h2 { margin-bottom: 1rem; }
+  .skill-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .skill-list li {
+    padding: .38rem .65rem;
+    background: #202332;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    color: var(--muted);
+    font-size: .86rem;
+  }
+  .experience-list { padding-left: 1rem; border-left: 1px solid var(--line); }
+  .experience-list li + li { margin-top: .95rem; }
+  .experience-list h3 { font-size: .98rem; }
+  .experience-list h3 span { margin-left: .35em; color: var(--accent); font-weight: 500; font-size: .8rem; }
+  .experience-list p { color: var(--muted); margin-top: .24rem; font-size: .88rem; line-height: 1.6; }
+
+  @media (max-width: 850px) {
+    .home-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .home-sections, .home-about { grid-template-columns: minmax(0, 1fr); }
+    .section-card { min-height: 8.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-card { transition: none; }
+  }
+</style>
