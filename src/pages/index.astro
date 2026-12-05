@@ -4,11 +4,14 @@ import ProfileLinks from '../components/ProfileLinks.astro';
 import personal from '../data/personal.json';
 import projects from '../data/projects.json';
 import gameLibrary from '../data/games.json';
+import steamLibrary from '../data/steam-games.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const title = `${personal.name} · ${personal.heroRole}`;
 const gameProjects = projects.items.filter(({ type }) => type === 'game');
 const featured = gameProjects.find(({ title }) => title === 'Stellar Haven') ?? gameProjects[0] ?? projects.items[0];
+const gameLibraryCount = gameLibrary.length + steamLibrary.games.length;
+const libraryPreviews = steamLibrary.games.filter(({ cover }) => cover).slice(0, 3);
 const sections = [
   {
     id: 'projects-game',
@@ -23,7 +26,8 @@ const sections = [
     path: 'library',
     title: '游戏库',
     description: '我玩过的游戏和游玩感受',
-    summary: gameLibrary.length ? `${gameLibrary.length} 款游戏` : '暂无游戏记录',
+    summary: gameLibraryCount ? `${gameLibraryCount} 款游戏` : '暂无游戏记录',
+    previews: libraryPreviews,
   },
   { path: 'research', title: '调研', description: '玩家研究和游戏设计调研', summary: '暂无调研项目' },
 ];
@@ -54,13 +58,18 @@ const sections = [
       </div>
     </section>
     <section id="projects" class="home-sections" aria-label="网站栏目">
-      {sections.map(({ id, path, title, description, summary, cover }) => (
+      {sections.map(({ id, path, title, description, summary, cover, previews }) => (
         <a id={id} class="section-card" href={`${base}${path}/`}>
           {cover && <img class="section-cover" src={base + cover} alt="" loading="lazy" />}
           <div class="section-card-copy">
             <h2>{title}</h2>
             <span class="section-arrow" aria-hidden="true">→</span>
             <p>{description}</p>
+            {previews && previews.length > 0 && (
+              <div class="library-previews">
+                {previews.map(({ cover }) => <img src={base + cover} alt="" loading="lazy" />)}
+              </div>
+            )}
             <small>{summary}</small>
           </div>
         </a>
@@ -132,6 +141,8 @@ const sections = [
   .section-card h2 { margin: 0 1.8rem .55rem 0; }
   .section-arrow { position: absolute; right: 1.25rem; top: 1rem; color: var(--accent); font-size: 1.3rem; }
   .section-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+  .library-previews { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+  .library-previews img { width: 2.65rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .3rem; }
   .section-card small { margin-top: auto; padding-top: .8rem; color: var(--muted); font-size: .8rem; }
   .home-about { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 1.3rem clamp(2.5rem, 6vw, 4.5rem); }
   .about-panel { padding: clamp(1.25rem, 3vw, 1.75rem); }

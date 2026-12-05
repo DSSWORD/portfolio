@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import gameData from '../data/games.json';
 import personal from '../data/personal.json';
+import steamData from '../data/steam-games.json';
 
 interface Game {
   title: string;
@@ -11,27 +12,76 @@ interface Game {
 }
 
 const games: Game[] = gameData;
-const description = '记录我玩过的游戏和游玩感受。';
+const steamGames = [...steamData.games].sort((a, b) => b.playtimeHours - a.playtimeHours);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const hours = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+const updatedAt = steamData.updatedAt
+  ? new Intl.DateTimeFormat('zh-CN', { timeZone: 'UTC', dateStyle: 'medium' }).format(new Date(steamData.updatedAt))
+  : '';
+const description = '我玩过的游戏、Steam 游玩时长和个人记录。';
 ---
 
 <SiteLayout title={`游戏库 · ${personal.name}`} description={description} section="library">
   <main id="main" class="shell library">
-    <h1>游戏库</h1>
-    <p class="description library-intro">{description}</p>
+    <header class="library-header">
+      <div>
+        <h1>游戏库</h1>
+        <p class="description library-intro">{description}</p>
+      </div>
+      {personal.steam && (
+        <a class="steam-profile" href={personal.steam}>Steam 个人主页 <span aria-hidden="true">↗</span></a>
+      )}
+    </header>
 
-    {games.length ? (
-      <ul class="game-list">
-        {games.map((game) => (
-          <li class="game">
-            <h2>{game.title}</h2>
-            {(game.platform || game.status) && (
-              <p class="game-meta">{[game.platform, game.status].filter(Boolean).join(' · ')}</p>
-            )}
-            {game.note && <p class="description game-note">{game.note}</p>}
-          </li>
-        ))}
-      </ul>
-    ) : (
+    {steamGames.length > 0 && (
+      <section class="library-section" aria-labelledby="steam-games">
+        <div class="library-section-header">
+          <h2 id="steam-games">Steam 游戏</h2>
+          <p class="library-count">
+            {steamGames.length} 款游戏
+            {updatedAt && <span> · 更新于 <time datetime={steamData.updatedAt}>{updatedAt}</time></span>}
+          </p>
+        </div>
+        <p class="library-source">
+          {steamData.coverage === 'public' && '目前展示能从 Steam 核实游玩时长的公开记录。'}
+          按累计游玩时长排序。
+        </p>
+        <ul class="steam-grid">
+          {steamGames.map((game) => (
+            <li>
+              <a class="steam-game" href={game.url}>
+                <div class="steam-cover">
+                  {game.cover && <img src={base + game.cover} alt="" loading="lazy" decoding="async" />}
+                </div>
+                <div class="steam-game-details">
+                  <h3>{game.title}</h3>
+                  <p class="steam-hours"><strong>{hours.format(game.playtimeHours)}</strong> 小时</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {games.length > 0 && (
+      <section class="library-section" aria-labelledby="manual-games">
+        <h2 id="manual-games">个人记录</h2>
+        <ul class="game-list">
+          {games.map((game) => (
+            <li class="game">
+              <h3>{game.title}</h3>
+              {(game.platform || game.status) && (
+                <p class="game-meta">{[game.platform, game.status].filter(Boolean).join(' · ')}</p>
+              )}
+              {game.note && <p class="description game-note">{game.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {games.length === 0 && steamGames.length === 0 && (
       <div class="empty-shelf">
         <span class="cartridge" aria-hidden="true"></span>
         <p>还没有收录游戏。</p>
@@ -49,7 +99,75 @@ const description = '记录我玩过的游戏和游玩感受。';
     font-size: clamp(2.75rem, 7vw, 5rem);
     letter-spacing: -.055em;
   }
-  .library-intro { margin: 1.1rem 0 clamp(2rem, 5vw, 3.5rem); }
+  .library-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  .library-intro { margin-top: 1.1rem; }
+  .steam-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    padding: .65rem .9rem;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+  .steam-profile:hover { border-color: var(--accent); }
+  .library-section + .library-section { margin-top: 2.75rem; }
+  .library-section h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); margin-bottom: .9rem; }
+  .library-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .35rem 1rem;
+  }
+  .library-section-header h2 { margin: 0; }
+  .library-count, .library-source { color: var(--muted); font-size: .86rem; line-height: 1.65; }
+  .library-source { margin: .5rem 0 1.2rem; }
+  .steam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    gap: 1rem;
+  }
+  .steam-game {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    background: #181b27;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    overflow: hidden;
+  }
+  .steam-game:hover { border-color: var(--accent); }
+  .steam-cover {
+    aspect-ratio: 2 / 3;
+    background: #222736;
+  }
+  .steam-cover img { width: 100%; height: 100%; object-fit: contain; }
+  .steam-game-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: .9rem .85rem;
+    overflow-wrap: anywhere;
+  }
+  .steam-game-details h3 { font-size: .97rem; line-height: 1.35; }
+  .steam-hours {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: .83rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .steam-hours strong { font-size: 1rem; color: var(--accent); }
 
   .empty-shelf {
     display: grid;
@@ -103,7 +221,11 @@ const description = '记录我玩过的游戏和游玩感受。';
     border-radius: 1rem;
     overflow-wrap: anywhere;
   }
-  .game h2 { margin: 0; font-size: 1.55rem; }
+  .game h3 { margin: 0; font-size: 1.3rem; }
   .game-meta { margin-top: .5rem; color: var(--accent); font-size: .9rem; }
   .game-note { margin-top: 1rem; }
+  @media (max-width: 520px) {
+    .steam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .steam-game-details { padding: .75rem .65rem; }
+  }
 </style>

@@ -1,0 +1,198 @@
+{
+  "coverage": "public",
+  "updatedAt": "2026-12-06",
+  "games": [
+    {
+      "appId": 730,
+      "title": "Counter-Strike 2",
+      "playtimeHours": 470,
+      "cover": "images/steam/730.webp",
+      "url": "https://store.steampowered.com/app/730/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/"
+    },
+    {
+      "appId": 251570,
+      "title": "7 Days to Die",
+      "playtimeHours": 311.4,
+      "cover": "images/steam/251570.webp",
+      "url": "https://store.steampowered.com/app/251570/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/251570/"
+    },
+    {
+      "appId": 1086940,
+      "title": "Baldur's Gate 3",
+      "playtimeHours": 133,
+      "cover": "images/steam/1086940.webp",
+      "url": "https://store.steampowered.com/app/1086940/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/"
+    },
+    {
+      "appId": 1687950,
+      "title": "Persona 5 Royal",
+      "playtimeHours": 131,
+      "cover": "images/steam/1687950.webp",
+      "url": "https://store.steampowered.com/app/1687950/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1687950/"
+    },
+    {
+      "appId": 1245620,
+      "title": "ELDEN RING",
+      "playtimeHours": 117.9,
+      "cover": "images/steam/1245620.webp",
+      "url": "https://store.steampowered.com/app/1245620/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1245620/"
+    },
+    {
+      "appId": 1091500,
+      "title": "Cyberpunk 2077",
+      "playtimeHours": 73.2,
+      "cover": "images/steam/1091500.webp",
+      "url": "https://store.steampowered.com/app/1091500/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1091500/"
+    },
+    {
+      "appId": 454650,
+      "title": "DRAGON BALL XENOVERSE 2",
+      "playtimeHours": 33.9,
+      "cover": "images/steam/454650.webp",
+      "url": "https://store.steampowered.com/app/454650/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/454650/"
+    },
+    {
+      "appId": 1172620,
+      "title": "Sea of Thieves: 2026 Edition",
+      "playtimeHours": 23.1,
+      "cover": "images/steam/1172620.webp",
+      "url": "https://store.steampowered.com/app/1172620/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1172620/"
+    },
+    {
+      "appId": 200210,
+      "title": "Realm of the Mad God Exalt",
+      "playtimeHours": 17.6,
+      "cover": "images/steam/200210.webp",
+      "url": "https://store.steampowered.com/app/200210/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/200210/"
+    },
+    {
+      "appId": 826630,
+      "title": "Iron Harvest",
+      "playtimeHours": 17.2,
+      "cover": "images/steam/826630.webp",
+      "url": "https://store.steampowered.com/app/826630/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/826630/"
+    },
+    {
+      "appId": 602960,
+      "title": "Barotrauma",
+      "playtimeHours": 16.2,
+      "cover": "images/steam/602960.webp",
+      "url": "https://store.steampowered.com/app/602960/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/602960/"
+    },
+    {
+      "appId": 632360,
+      "title": "Risk of Rain 2",
+      "playtimeHours": 15.7,
+      "cover": "images/steam/632360.webp",
+      "url": "https://store.steampowered.com/app/632360/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/632360/"
+    },
+    {
+      "appId": 1222140,
+      "title": "Detroit: Become Human",
+      "playtimeHours": 14.9,
+      "cover": "images/steam/1222140.webp",
+      "url": "https://store.steampowered.com/app/1222140/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1222140/"
+    },
+    {
+      "appId": 477160,
+      "title": "Human Fall Flat",
+      "playtimeHours": 14.8,
+      "cover": "images/steam/477160.webp",
+      "url": "https://store.steampowered.com/app/477160/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/477160/"
+    },
+    {
+      "appId": 761350,
+      "title": "Booth: A Dystopian Adventure",
+      "playtimeHours": 14.1,
+      "cover": "images/steam/761350.webp",
+      "url": "https://store.steampowered.com/app/761350/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/761350/"
+    },
+    {
+      "appId": 1237970,
+      "title": "Titanfall® 2",
+      "playtimeHours": 11.7,
+      "cover": "images/steam/1237970.webp",
+      "url": "https://store.steampowered.com/app/1237970/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1237970/"
+    },
+    {
+      "appId": 3590,
+      "title": "Plants vs. Zombies GOTY Edition",
+      "playtimeHours": 11.1,
+      "cover": "images/steam/3590.webp",
+      "url": "https://store.steampowered.com/app/3590/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/3590/"
+    },
+    {
+      "appId": 1933650,
+      "title": "The Imperial Gatekeeper",
+      "playtimeHours": 9.5,
+      "cover": "images/steam/1933650.webp",
+      "url": "https://store.steampowered.com/app/1933650/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1933650/"
+    },
+    {
+      "appId": 1293820,
+      "title": "YOU and ME and HER: A Love Story",
+      "playtimeHours": 8.9,
+      "cover": "images/steam/1293820.webp",
+      "url": "https://store.steampowered.com/app/1293820/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1293820/"
+    },
+    {
+      "appId": 914800,
+      "title": "Coffee Talk",
+      "playtimeHours": 7.6,
+      "cover": "images/steam/914800.webp",
+      "url": "https://store.steampowered.com/app/914800/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/914800/"
+    },
+    {
+      "appId": 1388880,
+      "title": "Doki Doki Literature Club Plus!",
+      "playtimeHours": 6.9,
+      "cover": "images/steam/1388880.webp",
+      "url": "https://store.steampowered.com/app/1388880/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1388880/"
+    },
+    {
+      "appId": 1072390,
+      "title": "BirdGut",
+      "playtimeHours": 5.2,
+      "cover": "images/steam/1072390.webp",
+      "url": "https://store.steampowered.com/app/1072390/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1072390/"
+    },
+    {
+      "appId": 1604000,
+      "title": "Milk outside a bag of milk outside a bag of milk",
+      "playtimeHours": 5.2,
+      "cover": "images/steam/1604000.webp",
+      "url": "https://store.steampowered.com/app/1604000/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1604000/"
+    },
+    {
+      "appId": 1625450,
+      "title": "Muck",
+      "playtimeHours": 1,
+      "cover": "images/steam/1625450.webp",
+      "url": "https://store.steampowered.com/app/1625450/",
+      "source": "https://steamcommunity.com/profiles/76561198835472763/recommended/1625450/"
+    }
+  ]
+}
