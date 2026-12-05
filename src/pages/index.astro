@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import personal from '../data/personal.json';
@@ -12,6 +13,8 @@ const gameProjects = projects.items.filter(({ type }) => type === 'game');
 const featured = gameProjects.find(({ title }) => title === 'Stellar Haven') ?? gameProjects[0] ?? projects.items[0];
 const gameLibraryCount = gameLibrary.length + steamLibrary.games.length;
 const libraryPreviews = steamLibrary.games.filter(({ cover }) => cover).slice(0, 3);
+const blogPosts = (await getCollection('blog'))
+  .sort((left, right) => right.data.published.getTime() - left.data.published.getTime());
 const sections = [
   {
     id: 'projects-game',
@@ -21,7 +24,13 @@ const sections = [
     summary: `${gameProjects.length} 款游戏 · ${projects.items.length - gameProjects.length} 个网页`,
     cover: featured?.backgroundImage,
   },
-  { path: 'blog', title: '博客', description: '开发笔记和作品复盘', summary: '暂无文章' },
+  {
+    path: 'blog',
+    title: '博客',
+    description: '开发笔记和作品复盘',
+    summary: blogPosts.length ? `${blogPosts.length} 篇文章` : '暂无文章',
+    latest: blogPosts[0]?.data.title,
+  },
   {
     path: 'library',
     title: '游戏库',
@@ -58,13 +67,14 @@ const sections = [
       </div>
     </section>
     <section id="projects" class="home-sections" aria-label="网站栏目">
-      {sections.map(({ id, path, title, description, summary, cover, previews }) => (
+      {sections.map(({ id, path, title, description, summary, cover, previews, latest }) => (
         <a id={id} class="section-card" href={`${base}${path}/`}>
           {cover && <img class="section-cover" src={base + cover} alt="" loading="lazy" />}
           <div class="section-card-copy">
             <h2>{title}</h2>
             <span class="section-arrow" aria-hidden="true">→</span>
             <p>{description}</p>
+            {latest && <span class="latest-post">{latest}</span>}
             {previews && previews.length > 0 && (
               <div class="library-previews">
                 {previews.map(({ cover }) => <img src={base + cover} alt="" loading="lazy" />)}
@@ -141,6 +151,14 @@ const sections = [
   .section-card h2 { margin: 0 1.8rem .55rem 0; }
   .section-arrow { position: absolute; right: 1.25rem; top: 1rem; color: var(--accent); font-size: 1.3rem; }
   .section-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+  .latest-post {
+    margin-top: .9rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    font-size: .88rem;
+    line-height: 1.55;
+  }
   .library-previews { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
   .library-previews img { width: 2.65rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .3rem; }
   .section-card small { margin-top: auto; padding-top: .8rem; color: var(--muted); font-size: .8rem; }

@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import personal from '../../data/personal.json';
 import projects from '../../data/projects.json';
@@ -11,7 +12,7 @@ interface ProjectDetails {
   jam?: { name: string; url: string };
   gameplay?: string[];
   features?: { title: string; description: string }[];
-  competitionResult?: { summary: string; url: string };
+  competitionResult?: { award?: string; summary: string; url: string };
   controls?: { input: string; action: string }[];
   collaborators?: { name: string; role?: string }[];
   links?: { label: string; url: string }[];
@@ -62,6 +63,8 @@ const hero = details.screenshots?.[0] ?? {
   alt: project.imageAlt,
 };
 const gallery = details.screenshots?.slice(1) ?? [];
+const projectPosts = (await getCollection('blog', ({ data }) => data.project === project.slug))
+  .sort((left, right) => right.data.published.getTime() - left.data.published.getTime());
 ---
 
 <SiteLayout title={`${project.title} · ${personal.name}`} description={project.description} section="projects">
@@ -128,11 +131,27 @@ const gallery = details.screenshots?.slice(1) ?? [];
       ))}
     </div>
 
+    {projectPosts.length > 0 && (
+      <section class="detail-panel project-posts" aria-labelledby="project-posts-title">
+        <h2 id="project-posts-title">制作手记</h2>
+        <ul>
+          {projectPosts.map(({ id, data }) => (
+            <li>
+              <a href={`${base}blog/${id}/`}>
+                {data.title} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {details.competitionResult && (
       <section class="detail-panel competition-result" aria-labelledby="competition-title">
         <h2 id="competition-title">比赛成绩</h2>
+        {details.competitionResult.award && <p class="competition-award">{details.competitionResult.award}</p>}
         <p class="description">{details.competitionResult.summary}</p>
-        <a href={details.competitionResult.url}>查看比赛官方结果 <span aria-hidden="true">↗</span></a>
+        <a href={details.competitionResult.url}>查看 itch.io 公开榜单 <span aria-hidden="true">↗</span></a>
       </section>
     )}
 
@@ -265,7 +284,11 @@ const gallery = details.screenshots?.slice(1) ?? [];
   .secondary-link:hover { border-color: var(--accent); }
   .detail-panel { margin-top: 1.1rem; }
   .detail-panel h2 { margin-bottom: .8rem; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .project-posts li + li { margin-top: .55rem; }
+  .project-posts a { color: var(--accent); text-underline-offset: .2em; }
+  .project-posts a:hover { text-decoration: underline; }
   .competition-result { border-inline-start: .22rem solid var(--accent); }
+  .competition-award { color: var(--accent); font-weight: 700; margin-bottom: .6rem; }
   .competition-result a {
     display: inline-block;
     margin-top: .65rem;
