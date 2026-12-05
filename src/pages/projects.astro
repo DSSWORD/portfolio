@@ -31,7 +31,7 @@ const projectGroups = [
             {entries.length > 0 ? (
               <div class:list={['grid gap-6', { 'game-projects': type === 'game' }]}>
                 {entries.map((project) => {
-                  const detailHref = type === 'game' && project.slug && project.details
+                  const detailHref = project.slug && project.details
                     ? `${base}projects/${project.slug}/`
                     : undefined;
                   const Card = detailHref ? 'a' : 'article';

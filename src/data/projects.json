@@ -3,6 +3,8 @@
     {
       "title": "Tend",
       "type": "web",
+      "slug": "tend",
+      "status": "已发布",
       "category": "个人计划工具",
       "description": "随手记下想法，把它们整理成任务，再放进日历。Tend 在浏览器中保存数据，方便你在同一个地方安排自己的计划。",
       "backgroundImage": "images/tend.png",
@@ -10,8 +12,57 @@
       "imageHeight": 1350,
       "imageAlt": "Tend 的桌面任务列表界面",
       "link": "https://tendtodo.app/landing/",
+      "linkLabel": "访问 Tend 官网",
       "sourceLabel": "项目说明",
-      "sourceUrl": "https://github.com/DSSWORD/kuyo-todo-list"
+      "sourceUrl": "https://github.com/DSSWORD/kuyo-todo-list",
+      "details": {
+        "platform": "网页浏览器",
+        "role": "产品设计与开发",
+        "features": [
+          {
+            "title": "随手收集",
+            "description": "先记下想法、待办和提醒，有空时再把它们整理成下一步要做的事。"
+          },
+          {
+            "title": "任务与日历",
+            "description": "按分类、日期和重复规则整理任务。带日期的任务会出现在日历里，方便和日程一起安排。"
+          },
+          {
+            "title": "专注计时",
+            "description": "选定手上的任务，用倒计时、秒表或番茄钟记录专注时间。"
+          },
+          {
+            "title": "成就墙",
+            "description": "给一轮已完成的任务命名，之后可以回看这一阶段做完了什么。"
+          },
+          {
+            "title": "本地保存与备份",
+            "description": "任务默认保存在当前浏览器，本地使用无需注册，也可以从设置导出备份。"
+          }
+        ],
+        "screenshots": [
+          {
+            "image": "images/tend.png",
+            "width": 2160,
+            "height": 1350,
+            "alt": "Tend 的桌面任务列表界面"
+          },
+          {
+            "image": "images/tend/calendar.webp",
+            "width": 2160,
+            "height": 1440,
+            "alt": "Tend 周历上按日期排列的示例任务",
+            "caption": "周历"
+          },
+          {
+            "image": "images/tend/achievements.webp",
+            "width": 1185,
+            "height": 845,
+            "alt": "Tend 成就墙中的百点板和成就瓶记录",
+            "caption": "成就墙"
+          }
+        ]
+      }
     },
     {
       "title": "BIOROVER",
@@ -122,6 +173,10 @@
         "engine": "Unity",
         "role": "共同制作",
         "team": "3 人",
+        "competitionResult": {
+          "summary": "Death Daisy 在 MACS/MAGE Jam Finale 2026 的「玩家选择奖」与「限制条件与主题运用」两项评审中均并列第 2 名。",
+          "url": "https://itch.io/jam/macsmage-jam-2026/results"
+        },
         "jam": {
           "name": "MACS/MAGE Jam Finale 2026",
           "url": "https://itch.io/jam/macsmage-jam-2026/rate/4493848"
