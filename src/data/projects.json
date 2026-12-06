@@ -65,6 +65,71 @@
       }
     },
     {
+      "title": "Sword Knight Shield Knight",
+      "type": "game",
+      "slug": "sword-knight-shield-knight",
+      "status": "已发布",
+      "category": "双人合作地牢动作 · 毕业项目",
+      "description": "一人执剑，一人持盾。两名玩家在俯视角地牢里配合攻防、发动合体技能，穿过每局都会变化的关卡。",
+      "backgroundImage": "images/games/sword-knight-shield-knight.webp",
+      "imageWidth": 960,
+      "imageHeight": 864,
+      "imageAlt": "两名像素骑士围坐在篝火旁，上方是游戏标题",
+      "linkLabel": "在 itch.io 下载",
+      "link": "https://gamesmq.itch.io/sword-knight-shield-knight",
+      "details": {
+        "platform": "Windows PC · 需两只 Xbox 或 PlayStation 手柄",
+        "engine": "Unity / C#",
+        "role": "3D 美术负责人 · 动画与程序开发",
+        "team": "5 人",
+        "context": "麦考瑞大学毕业项目，历时两个学期（Games Project A & B，COMP3150 / COMP3151）。",
+        "gameplay": [
+          "两名玩家分别操控剑骑士和盾骑士。一人负责进攻，另一人保护队伍。遇到敌人时可以交换剑盾，也能配合发动双人技能。",
+          "每次挑战都要穿过四个会变化的地牢关卡。两人需要一起探索、适应不同的房间和敌人，最终迎战地牢守卫。"
+        ],
+        "contribution": "我负责 3D 美术和动画，并用 Unity / C# 实现首领战的核心机制与双人协作系统。",
+        "controls": [
+          { "input": "左摇杆 / 右摇杆", "action": "移动 / 瞄准" },
+          { "input": "R2 / RT", "action": "攻击或防御" },
+          { "input": "L2 / LT", "action": "发动双人技能" },
+          { "input": "方块 / X", "action": "交换剑盾" }
+        ],
+        "collaborators": [
+          { "name": "Joshua Martin" },
+          { "name": "Mark Dino" },
+          { "name": "Junjing Zhang" },
+          { "name": "Jinze Lei" },
+          { "name": "Stephen Tsai" },
+          { "name": "Sujin Kang", "role": "音乐" }
+        ],
+        "links": [
+          {
+            "label": "观看预告片",
+            "url": "https://www.youtube.com/watch?v=AgTuET-c-E0"
+          },
+          {
+            "label": "制作团队页面",
+            "url": "https://joshuadmartin.itch.io/sword-knight-shield-knight"
+          }
+        ],
+        "screenshots": [
+          {
+            "image": "images/games/screenshots/sword-knight-shield-knight-combat.webp",
+            "width": 1600,
+            "height": 894,
+            "alt": "持剑和持盾的骑士在俯视角地牢房间中迎战敌人"
+          },
+          {
+            "image": "images/games/screenshots/sword-knight-shield-knight-encounter.webp",
+            "width": 1600,
+            "height": 972,
+            "alt": "两名骑士在被红光照亮的地牢房间里遭遇大型敌人",
+            "caption": "地牢战斗"
+          }
+        ]
+      }
+    },
+    {
       "title": "BIOROVER",
       "type": "game",
       "slug": "biorover",
@@ -75,7 +140,7 @@
       "imageWidth": 630,
       "imageHeight": 500,
       "imageAlt": "BIOROVER 封面上的颗粒状兽首和火星探索字样",
-      "linkLabel": "在 itch.io 游玩",
+      "linkLabel": "在 itch.io 试玩",
       "link": "https://tosatxu.itch.io/biorover",
       "details": {
         "platform": "浏览器（HTML5）",
@@ -113,7 +178,7 @@
       "imageWidth": 630,
       "imageHeight": 500,
       "imageAlt": "The Marionette 封面上被烛火照亮的人偶",
-      "linkLabel": "在 itch.io 游玩",
+      "linkLabel": "在 itch.io 试玩",
       "link": "https://dsswords.itch.io/the-marionette",
       "details": {
         "platform": "浏览器（HTML5）",
@@ -166,7 +231,7 @@
       "imageWidth": 966,
       "imageHeight": 835,
       "imageAlt": "Death Daisy 的像素飞船和星空",
-      "linkLabel": "在 itch.io 游玩",
+      "linkLabel": "在 itch.io 试玩",
       "link": "https://dsswords.itch.io/death-daisy",
       "details": {
         "platform": "浏览器（HTML5）",
@@ -208,7 +273,7 @@
       "imageWidth": 920,
       "imageHeight": 920,
       "imageAlt": "Grid Snake 的霓虹蛇身和苹果",
-      "linkLabel": "在 itch.io 游玩",
+      "linkLabel": "在 itch.io 试玩",
       "link": "https://dsswords.itch.io/grid-snake",
       "details": {
         "platform": "浏览器（HTML5）",
@@ -231,7 +296,7 @@
       "imageWidth": 1000,
       "imageHeight": 667,
       "imageAlt": "Stellar Haven 的飞船亮着橙色引擎驶向星系",
-      "linkLabel": "在 itch.io 游玩",
+      "linkLabel": "在 itch.io 试玩",
       "link": "https://dsswords.itch.io/stellar-haven",
       "details": {
         "platform": "浏览器（HTML5）",

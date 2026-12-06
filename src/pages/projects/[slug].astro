@@ -9,6 +9,8 @@ interface ProjectDetails {
   engine?: string;
   role: string;
   team?: string;
+  context?: string;
+  contribution?: string;
   jam?: { name: string; url: string };
   gameplay?: string[];
   features?: { title: string; description: string }[];
@@ -97,6 +99,7 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
       <div><dt>类型</dt><dd>{genre}</dd></div>
       <div><dt>我的角色</dt><dd>{details.role}</dd></div>
       {details.team && <div><dt>团队规模</dt><dd>{details.team}</dd></div>}
+      {details.context && <div><dt>项目背景</dt><dd>{details.context}</dd></div>}
       {details.jam && (
         <div>
           <dt>Game Jam</dt>
@@ -121,7 +124,7 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
 
     <div class="game-actions">
       <a class="primary-link" href={project.link}>
-        {isGame ? '在 itch.io 试玩' : (project.linkLabel ?? '访问官网')} <span aria-hidden="true">↗</span>
+        {project.linkLabel ?? (isGame ? '在 itch.io 试玩' : '访问官网')} <span aria-hidden="true">↗</span>
       </a>
       {project.sourceUrl && (
         <a class="secondary-link" href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
@@ -163,6 +166,13 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
         </ul>
       </section>
     ) : null}
+
+    {details.contribution && (
+      <section class="detail-panel" aria-labelledby="contribution-title">
+        <h2 id="contribution-title">我的工作</h2>
+        <p class="description">{details.contribution}</p>
+      </section>
+    )}
 
     {details.controls?.length ? (
       <section class="detail-panel" aria-labelledby="controls-title">
