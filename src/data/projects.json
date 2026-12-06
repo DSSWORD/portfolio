@@ -82,6 +82,7 @@
         "engine": "Unity / C#",
         "role": "3D 美术负责人 · 动画与程序开发",
         "trailerId": "AgTuET-c-E0",
+        "trailerPoster": "images/games/screenshots/sword-knight-shield-knight-combat.webp",
         "team": "5 人",
         "context": "麦考瑞大学毕业项目，历时两个学期（Games Project A & B，COMP3150 / COMP3151）。",
         "gameplay": [
@@ -111,17 +112,39 @@
         ],
         "screenshots": [
           {
+            "image": "images/games/screenshots/sword-knight-shield-knight-hallway.webp",
+            "width": 1600,
+            "height": 938,
+            "alt": "持盾骑士举盾挡住红色光束，持剑骑士站在地牢另一侧",
+            "caption": "地牢攻防"
+          },
+          {
             "image": "images/games/screenshots/sword-knight-shield-knight-combat.webp",
             "width": 1600,
             "height": 894,
-            "alt": "持剑和持盾的骑士在俯视角地牢房间中迎战敌人"
+            "alt": "持剑和持盾的骑士在俯视角地牢房间中迎战敌人",
+            "caption": "双人迎敌"
           },
           {
             "image": "images/games/screenshots/sword-knight-shield-knight-encounter.webp",
             "width": 1600,
             "height": 972,
             "alt": "两名骑士在被红光照亮的地牢房间里遭遇大型敌人",
-            "caption": "地牢战斗"
+            "caption": "地牢遭遇战"
+          },
+          {
+            "image": "images/games/screenshots/sword-knight-shield-knight-knights.webp",
+            "width": 1032,
+            "height": 809,
+            "alt": "地砖上发光的骑士与剑盾图案特写",
+            "caption": "骑士特写"
+          },
+          {
+            "image": "images/games/screenshots/sword-knight-shield-knight-key-art.webp",
+            "width": 1600,
+            "height": 499,
+            "alt": "红蓝两名骑士拿着剑盾，背后是游戏标题和敌人的剪影",
+            "caption": "官方宣传图"
           }
         ]
       }

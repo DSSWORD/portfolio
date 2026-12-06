@@ -12,6 +12,7 @@ interface ProjectDetails {
   context?: string;
   contribution?: string;
   trailerId?: string;
+  trailerPoster?: string;
   jam?: { name: string; url: string };
   gameplay?: string[];
   features?: { title: string; description: string }[];
@@ -59,13 +60,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const isGame = project.type === 'game';
 const backHref = `${base}projects/#projects-${isGame ? 'game' : 'web'}`;
 const genre = project.category.split(' · ')[0];
-const hero = details.screenshots?.[0] ?? {
+const screenshots = details.screenshots ?? [];
+const hero = screenshots.find(({ image }) => image === details.trailerPoster) ?? screenshots[0] ?? {
   image: project.backgroundImage,
   width: project.imageWidth,
   height: project.imageHeight,
   alt: project.imageAlt,
 };
-const gallery = details.screenshots?.slice(1) ?? [];
+const gallery = details.trailerId ? screenshots : screenshots.slice(1);
 const trailerUrl = details.trailerId
   ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(details.trailerId)}?autoplay=1&playsinline=1`
   : undefined;
