@@ -81,6 +81,7 @@
         "platform": "Windows PC · 需两只 Xbox 或 PlayStation 手柄",
         "engine": "Unity / C#",
         "role": "3D 美术负责人 · 动画与程序开发",
+        "trailerId": "AgTuET-c-E0",
         "team": "5 人",
         "context": "麦考瑞大学毕业项目，历时两个学期（Games Project A & B，COMP3150 / COMP3151）。",
         "gameplay": [
@@ -103,10 +104,6 @@
           { "name": "Sujin Kang", "role": "音乐" }
         ],
         "links": [
-          {
-            "label": "观看预告片",
-            "url": "https://www.youtube.com/watch?v=AgTuET-c-E0"
-          },
           {
             "label": "制作团队页面",
             "url": "https://joshuadmartin.itch.io/sword-knight-shield-knight"

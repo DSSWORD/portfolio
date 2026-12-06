@@ -11,6 +11,7 @@ interface ProjectDetails {
   team?: string;
   context?: string;
   contribution?: string;
+  trailerId?: string;
   jam?: { name: string; url: string };
   gameplay?: string[];
   features?: { title: string; description: string }[];
@@ -65,6 +66,9 @@ const hero = details.screenshots?.[0] ?? {
   alt: project.imageAlt,
 };
 const gallery = details.screenshots?.slice(1) ?? [];
+const trailerUrl = details.trailerId
+  ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(details.trailerId)}?autoplay=1&playsinline=1`
+  : undefined;
 const projectPosts = (await getCollection('blog', ({ data }) => data.project === project.slug))
   .sort((left, right) => right.data.published.getTime() - left.data.published.getTime());
 ---
@@ -91,6 +95,16 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
         height={hero.height}
         fetchpriority="high"
       />
+      {trailerUrl && (
+        <button
+          type="button"
+          class="trailer-play"
+          aria-label="播放预告片"
+          title="播放预告片"
+          data-play-trailer={trailerUrl}
+          data-player-title={`${project.title} 预告片`}
+        ></button>
+      )}
     </figure>
 
     <dl class="game-facts" aria-label="项目信息">
@@ -219,6 +233,25 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
   </main>
 </SiteLayout>
 
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-play-trailer]')) {
+    button.addEventListener('click', () => {
+      const cover = button.closest('figure');
+      const source = button.dataset.playTrailer;
+      if (!cover || !source) return;
+
+      const player = document.createElement('iframe');
+      player.src = source;
+      player.title = button.dataset.playerTitle ?? '游戏预告片';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      cover.replaceChildren(player);
+      player.focus();
+    });
+  }
+</script>
+
 <style>
   .game-detail { padding-block: clamp(1.6rem, 5vw, 3rem) clamp(3rem, 7vw, 5rem); }
   .back-link {
@@ -249,6 +282,7 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
   .game-intro p { margin-top: .75rem; max-width: 48rem; }
 
   .game-cover {
+    position: relative;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -264,6 +298,45 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
     height: 100%;
     min-height: 0;
     object-fit: contain;
+  }
+  .game-cover :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .trailer-play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    width: clamp(3.5rem, 8vw, 4.6rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #151421e6;
+    color: #fff;
+    box-shadow: 0 .3rem 1.3rem #0009;
+    cursor: pointer;
+  }
+  .trailer-play::before {
+    content: '';
+    width: 37%;
+    aspect-ratio: 1;
+    transform: translateX(9%);
+    background: currentColor;
+    clip-path: polygon(13% 0, 100% 50%, 13% 100%);
+  }
+  .trailer-play:hover,
+  .trailer-play:focus-visible {
+    background: var(--accent);
+    color: #151421;
+  }
+  .trailer-play:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
   }
   .game-facts, .detail-panel {
     background: #181b27;
