@@ -1,49 +1,58 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import personal from '../../data/personal.json';
+import { render } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import personal from '../../../data/personal.json';
+import { getBlogPosts, formatBlogDate, type BlogPost } from '../../../lib/blog';
+import { languageParam, localeFromParam, locales, localizedPath } from '../../../lib/i18n';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: BlogPost;
 }
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
+  const routes = await Promise.all(locales.map(async (locale) => {
+    const posts = await getBlogPosts(locale);
+    return posts.map((post) => ({
+      params: { lang: languageParam(locale), slug: post.slug },
+      props: { post },
+    }));
   }));
+  return routes.flat();
 }
 
-const { post } = Astro.props;
+const locale = localeFromParam(Astro.params.lang);
+const { entry: post, contentLocale } = Astro.props.post;
 const { Content } = await render(post);
 const { title, description, published, image, imageAlt, project } = post.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const date = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'UTC' }).format(published);
 const imageUrl = base + image;
+const copy = locale === 'en'
+  ? { back: 'Back to the blog', image: 'View full-size image', project: 'View project details', fallback: 'This post is available in Chinese.' }
+  : { back: '返回博客', image: '查看原图', project: '查看作品详情', fallback: '这篇文章目前仅提供英文版。' };
 ---
 
-<SiteLayout title={`${title} · ${personal.name}`} description={description} section="blog">
+<SiteLayout title={`${title} · ${personal.name}`} description={description} section="blog" locale={locale}>
   <main id="main" class="shell blog-article">
     <article>
-      <a class="article-back" href={base + 'blog/'}><span aria-hidden="true">←</span> 返回博客</a>
+      <a class="article-back" href={localizedPath(locale, 'blog/')}><span aria-hidden="true">←</span> {copy.back}</a>
       <header class="article-header">
-        <time datetime={published.toISOString().slice(0, 10)}>{date}</time>
-        <h1>{title}</h1>
-        <p class="description">{description}</p>
+        <time datetime={published.toISOString().slice(0, 10)}>{formatBlogDate(published, locale)}</time>
+        <h1 lang={contentLocale}>{title}</h1>
+        <p class="description" lang={contentLocale}>{description}</p>
+        {contentLocale !== locale && <p class="description">{copy.fallback}</p>}
       </header>
       <figure class="article-figure">
-        <a href={imageUrl} target="_blank" rel="noopener" aria-label={`查看原图 · ${imageAlt}`}>
-          <img src={imageUrl} alt={imageAlt} fetchpriority="high" decoding="async" />
-          <span>查看原图 <span aria-hidden="true">↗</span></span>
+        <a href={imageUrl} target="_blank" rel="noopener" aria-label={`${copy.image} · ${imageAlt}`}>
+          <img src={imageUrl} alt={imageAlt} lang={contentLocale} fetchpriority="high" decoding="async" />
+          <span>{copy.image} <span aria-hidden="true">↗</span></span>
         </a>
       </figure>
-      <div class="article-body">
+      <div class="article-body" lang={contentLocale}>
         <Content />
       </div>
       {project && (
         <footer class="article-footer">
-          <a class="primary-link" href={`${base}projects/${project}/`}>查看作品详情 <span aria-hidden="true">→</span></a>
+          <a class="primary-link" href={localizedPath(locale, `projects/${project}/`)}>{copy.project} <span aria-hidden="true">→</span></a>
         </footer>
       )}
     </article>

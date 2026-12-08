@@ -1,0 +1,23 @@
+---
+import EmptySection from '../../components/EmptySection.astro';
+import { languageParam, localeFromParam, locales, sectionLabels } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: languageParam(locale) } }));
+}
+
+const locale = localeFromParam(Astro.params.lang);
+const title = sectionLabels[locale].research;
+const copy = {
+  'zh-CN': {
+    description: '游戏体验调研与玩家反馈。',
+    emptyMessage: '暂无开放的调研。',
+  },
+  en: {
+    description: 'Player experience research and feedback.',
+    emptyMessage: 'There are no open studies at the moment.',
+  },
+}[locale];
+---
+
+<EmptySection title={title} {...copy} section="research" locale={locale} />

@@ -1,79 +1,105 @@
 ---
-import { getCollection } from 'astro:content';
-import SiteLayout from '../layouts/SiteLayout.astro';
-import ProfileLinks from '../components/ProfileLinks.astro';
-import personal from '../data/personal.json';
-import projects from '../data/projects.json';
-import gameLibrary from '../data/games.json';
-import steamLibrary from '../data/steam-games.json';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProfileLinks from '../../components/ProfileLinks.astro';
+import personal from '../../data/personal.json';
+import personalEnglish from '../../data/personal.en.json';
+import projects from '../../data/projects.json';
+import gameLibrary from '../../data/games.json';
+import steamLibrary from '../../data/steam-games.json';
+import { getBlogPosts } from '../../lib/blog';
+import { languageParam, localeFromParam, locales, localizedPath, sectionLabels } from '../../lib/i18n';
 
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: languageParam(locale) } }));
+}
+
+const locale = localeFromParam(Astro.params.lang);
+const english = locale === 'en';
+const profile = english ? { ...personal, ...personalEnglish } : personal;
+const labels = sectionLabels[locale];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const title = `${personal.name} · ${personal.heroRole}`;
+const title = `${profile.name} · ${profile.heroRole}`;
 const gameProjects = projects.items.filter(({ type }) => type === 'game');
+const webProjectCount = projects.items.length - gameProjects.length;
 const featured = gameProjects.find(({ title }) => title === 'Stellar Haven') ?? gameProjects[0] ?? projects.items[0];
 const gameLibraryCount = gameLibrary.length + steamLibrary.games.length;
 const libraryPreviews = steamLibrary.games.filter(({ cover }) => cover).slice(0, 3);
-const blogPosts = (await getCollection('blog'))
-  .sort((left, right) => right.data.published.getTime() - left.data.published.getTime());
+const blogPosts = await getBlogPosts(locale);
+
+const gameCount = (count: number) => english
+  ? `${count} ${count === 1 ? 'game' : 'games'}`
+  : `${count} 款游戏`;
+const webCount = english
+  ? `${webProjectCount} web ${webProjectCount === 1 ? 'project' : 'projects'}`
+  : `${webProjectCount} 个网页`;
+const articleCount = english
+  ? `${blogPosts.length} ${blogPosts.length === 1 ? 'article' : 'articles'}`
+  : `${blogPosts.length} 篇文章`;
+
 const sections = [
   {
     id: 'projects-game',
     path: 'projects',
-    title: '作品集',
-    description: '我参与开发的游戏与网页',
-    summary: `${gameProjects.length} 款游戏 · ${projects.items.length - gameProjects.length} 个网页`,
+    title: labels.projects,
+    description: english ? 'Games and web projects I helped make' : '我参与开发的游戏与网页',
+    summary: `${gameCount(gameProjects.length)} · ${webCount}`,
     cover: featured?.backgroundImage,
   },
   {
     path: 'blog',
-    title: '博客',
-    description: '开发笔记和作品复盘',
-    summary: blogPosts.length ? `${blogPosts.length} 篇文章` : '暂无文章',
-    latest: blogPosts[0]?.data.title,
+    title: labels.blog,
+    description: english ? 'Development notes and project retrospectives' : '开发笔记和作品复盘',
+    summary: blogPosts.length ? articleCount : english ? 'No articles yet' : '暂无文章',
+    latest: blogPosts[0],
   },
   {
     path: 'library',
-    title: '游戏库',
-    description: '我玩过的游戏和游玩感受',
-    summary: gameLibraryCount ? `${gameLibraryCount} 款游戏` : '暂无游戏记录',
+    title: labels.library,
+    description: english ? 'Games I’ve played and my impressions' : '我玩过的游戏和游玩感受',
+    summary: gameLibraryCount ? gameCount(gameLibraryCount) : english ? 'No play records yet' : '暂无游戏记录',
     previews: libraryPreviews,
   },
-  { path: 'research', title: '调研', description: '玩家研究和游戏设计调研', summary: '暂无调研项目' },
+  {
+    path: 'research',
+    title: labels.research,
+    description: english ? 'Player research and game design studies' : '玩家研究和游戏设计调研',
+    summary: english ? 'No research projects yet' : '暂无调研项目',
+  },
 ];
 ---
 
-<SiteLayout title={title} description={personal.bio}>
+<SiteLayout title={title} description={profile.bio} locale={locale}>
   <main id="main" class="shell">
     <section class="profile" aria-labelledby="profile-title">
       <div class="profile-copy">
-        <h1 id="profile-title">{personal.name}</h1>
+        <h1 id="profile-title">{profile.name}</h1>
         <p class="profile-location">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
             <circle cx="12" cy="10" r="2.5" />
           </svg>
-          {personal.location}
+          {profile.location}
         </p>
-        <p class="profile-role">{personal.heroRole}</p>
-        <p class="description">{personal.bio}</p>
-        <ProfileLinks />
+        <p class="profile-role">{profile.heroRole}</p>
+        <p class="description">{profile.bio}</p>
+        <ProfileLinks locale={locale} />
       </div>
       <div class="portrait-stage">
         <div class="portrait-ring">
-          <img class="portrait" src={base + personal.photo} width="192" height="192" alt={`${personal.name} 的 GitHub 头像`} />
+          <img class="portrait" src={base + profile.photo} width="192" height="192" alt={english ? `${profile.name}’s GitHub avatar` : `${profile.name} 的 GitHub 头像`} />
         </div>
       </div>
     </section>
-    <section id="projects" class="home-sections" aria-label="网站栏目">
+    <section id="projects" class="home-sections" aria-label={english ? 'Site sections' : '网站栏目'}>
       {sections.map(({ id, path, title, description, summary, cover, previews, latest }) => (
-        <a id={id} class="section-card" href={`${base}${path}/`}>
+        <a id={id} class="section-card" href={localizedPath(locale, `${path}/`)}>
           {cover && <img class="section-cover" src={base + cover} alt="" loading="lazy" />}
           <div class="section-card-copy">
             <h2>{title}</h2>
             <span class="section-arrow" aria-hidden="true">→</span>
             <p>{description}</p>
-            {latest && <span class="latest-post">{latest}</span>}
+            {latest && <span class="latest-post" lang={latest.contentLocale}>{latest.entry.data.title}</span>}
             {previews && previews.length > 0 && (
               <div class="library-previews">
                 {previews.map(({ cover }) => <img src={base + cover} alt="" loading="lazy" />)}
@@ -84,17 +110,17 @@ const sections = [
         </a>
       ))}
     </section>
-    <section class="home-about" aria-label="技能和经历">
+    <section class="home-about" aria-label={english ? 'Skills and experience' : '技能和经历'}>
       <div class="about-panel">
-        <h2>技能与引擎</h2>
+        <h2>{english ? 'Skills and Tools' : '技能与引擎'}</h2>
         <ul class="skill-list">
-          {personal.skills.map((skill) => <li>{skill}</li>)}
+          {profile.skills.map((skill) => <li>{skill}</li>)}
         </ul>
       </div>
       <div class="about-panel">
-        <h2>项目经历</h2>
+        <h2>{english ? 'Project Experience' : '项目经历'}</h2>
         <ul class="experience-list">
-          {personal.experience.map(({ project, role, detail }) => (
+          {profile.experience.map(({ project, role, detail }) => (
             <li>
               <h3>{project} <span>{role}</span></h3>
               <p>{detail}</p>

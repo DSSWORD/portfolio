@@ -4,40 +4,94 @@
       "title": "Tend",
       "type": "web",
       "slug": "tend",
-      "status": "已发布",
-      "category": "个人计划工具",
-      "description": "随手记下想法，把它们整理成任务，再放进日历。Tend 在浏览器中保存数据，方便你在同一个地方安排自己的计划。",
+      "status": {
+        "zh-CN": "已发布",
+        "en": "Released"
+      },
+      "category": {
+        "zh-CN": "个人计划工具",
+        "en": "Personal planning tool"
+      },
+      "description": {
+        "zh-CN": "随手记下想法，把它们整理成任务，再放进日历。Tend 在浏览器中保存数据，方便你在同一个地方安排自己的计划。",
+        "en": "Capture ideas as they come, turn them into tasks, and schedule them on your calendar. Tend keeps your data in your browser so you can plan in one place."
+      },
       "backgroundImage": "images/tend.png",
       "imageWidth": 2160,
       "imageHeight": 1350,
-      "imageAlt": "Tend 的桌面任务列表界面",
+      "imageAlt": {
+        "zh-CN": "Tend 的桌面任务列表界面",
+        "en": "Tend's desktop task list"
+      },
       "link": "https://tendtodo.app/landing/",
-      "linkLabel": "访问 Tend 官网",
-      "sourceLabel": "项目说明",
+      "linkLabel": {
+        "zh-CN": "访问 Tend 官网",
+        "en": "Visit the Tend website"
+      },
+      "sourceLabel": {
+        "zh-CN": "项目说明",
+        "en": "Project overview"
+      },
       "sourceUrl": "https://github.com/DSSWORD/kuyo-todo-list",
       "details": {
-        "platform": "网页浏览器",
-        "role": "产品设计与开发",
+        "platform": {
+          "zh-CN": "网页浏览器",
+          "en": "Web browser"
+        },
+        "role": {
+          "zh-CN": "产品设计与开发",
+          "en": "Product design and development"
+        },
         "features": [
           {
-            "title": "随手收集",
-            "description": "先记下想法、待办和提醒，有空时再把它们整理成下一步要做的事。"
+            "title": {
+              "zh-CN": "随手收集",
+              "en": "Quick capture"
+            },
+            "description": {
+              "zh-CN": "先记下想法、待办和提醒，有空时再把它们整理成下一步要做的事。",
+              "en": "Jot down ideas, to-dos, and reminders, then sort them into next actions when you have time."
+            }
           },
           {
-            "title": "任务与日历",
-            "description": "按分类、日期和重复规则整理任务。带日期的任务会出现在日历里，方便和日程一起安排。"
+            "title": {
+              "zh-CN": "任务与日历",
+              "en": "Tasks and calendar"
+            },
+            "description": {
+              "zh-CN": "按分类、日期和重复规则整理任务。带日期的任务会出现在日历里，方便和日程一起安排。",
+              "en": "Organise tasks by category, date, and recurrence. Dated tasks appear on the calendar alongside your schedule."
+            }
           },
           {
-            "title": "专注计时",
-            "description": "选定手上的任务，用倒计时、秒表或番茄钟记录专注时间。"
+            "title": {
+              "zh-CN": "专注计时",
+              "en": "Focus timer"
+            },
+            "description": {
+              "zh-CN": "选定手上的任务，用倒计时、秒表或番茄钟记录专注时间。",
+              "en": "Pick a task and track focus time with a countdown, stopwatch, or Pomodoro timer."
+            }
           },
           {
-            "title": "成就墙",
-            "description": "给一轮已完成的任务命名，之后可以回看这一阶段做完了什么。"
+            "title": {
+              "zh-CN": "成就墙",
+              "en": "Achievement wall"
+            },
+            "description": {
+              "zh-CN": "给一轮已完成的任务命名，之后可以回看这一阶段做完了什么。",
+              "en": "Name a batch of completed tasks so you can look back on what you accomplished during that period."
+            }
           },
           {
-            "title": "本地保存与备份",
-            "description": "任务默认保存在当前浏览器，本地使用无需注册，也可以从设置导出备份。"
+            "title": {
+              "zh-CN": "本地保存与备份",
+              "en": "Local storage and backups"
+            },
+            "description": {
+              "zh-CN": "任务默认保存在当前浏览器，本地使用无需注册，也可以从设置导出备份。",
+              "en": "Tasks stay in your browser by default. No account is required for local use, and you can export a backup from settings."
+            }
           }
         ],
         "screenshots": [
@@ -45,21 +99,36 @@
             "image": "images/tend.png",
             "width": 2160,
             "height": 1350,
-            "alt": "Tend 的桌面任务列表界面"
+            "alt": {
+              "zh-CN": "Tend 的桌面任务列表界面",
+              "en": "Tend's desktop task list"
+            }
           },
           {
             "image": "images/tend/calendar.webp",
             "width": 2160,
             "height": 1440,
-            "alt": "Tend 周历上按日期排列的示例任务",
-            "caption": "周历"
+            "alt": {
+              "zh-CN": "Tend 周历上按日期排列的示例任务",
+              "en": "Example tasks arranged by date on Tend's weekly calendar"
+            },
+            "caption": {
+              "zh-CN": "周历",
+              "en": "Weekly calendar"
+            }
           },
           {
             "image": "images/tend/achievements.webp",
             "width": 1185,
             "height": 845,
-            "alt": "Tend 成就墙中的百点板和成就瓶记录",
-            "caption": "成就墙"
+            "alt": {
+              "zh-CN": "Tend 成就墙中的百点板和成就瓶记录",
+              "en": "The 100-dot board and achievement jars on Tend's achievement wall"
+            },
+            "caption": {
+              "zh-CN": "成就墙",
+              "en": "Achievement wall"
+            }
           }
         ]
       }
@@ -68,45 +137,130 @@
       "title": "Sword Knight Shield Knight",
       "type": "game",
       "slug": "sword-knight-shield-knight",
-      "status": "已发布",
-      "category": "双人合作地牢动作 · 毕业项目",
-      "description": "一人执剑，一人持盾。两名玩家在俯视角地牢里配合攻防、发动合体技能，穿过每局都会变化的关卡。",
+      "status": {
+        "zh-CN": "已发布",
+        "en": "Released"
+      },
+      "category": {
+        "zh-CN": "双人合作地牢动作 · 毕业项目",
+        "en": "Two-player co-op dungeon action · Capstone project"
+      },
+      "description": {
+        "zh-CN": "一人执剑，一人持盾。两名玩家在俯视角地牢里配合攻防、发动合体技能，穿过每局都会变化的关卡。",
+        "en": "One player wields a sword and the other carries a shield. Coordinate attacks and defence, trigger joint abilities, and make your way through a top-down dungeon that changes with each run."
+      },
       "backgroundImage": "images/games/sword-knight-shield-knight.webp",
       "imageWidth": 960,
       "imageHeight": 864,
-      "imageAlt": "两名像素骑士围坐在篝火旁，上方是游戏标题",
-      "linkLabel": "在 itch.io 下载",
+      "imageAlt": {
+        "zh-CN": "两名像素骑士围坐在篝火旁，上方是游戏标题",
+        "en": "Two pixel-art knights sit beside a campfire beneath the game title"
+      },
+      "linkLabel": {
+        "zh-CN": "在 itch.io 下载",
+        "en": "Download on itch.io"
+      },
       "link": "https://gamesmq.itch.io/sword-knight-shield-knight",
       "details": {
-        "platform": "Windows PC · 需两只 Xbox 或 PlayStation 手柄",
+        "platform": {
+          "zh-CN": "Windows PC · 需两只 Xbox 或 PlayStation 手柄",
+          "en": "Windows PC · Requires two Xbox or PlayStation controllers"
+        },
         "engine": "Unity / C#",
-        "role": "3D 美术负责人 · 动画与程序开发",
+        "role": {
+          "zh-CN": "3D 美术负责人 · 动画与程序开发",
+          "en": "3D art lead · Animation and programming"
+        },
         "trailerId": "AgTuET-c-E0",
         "trailerPoster": "images/games/screenshots/sword-knight-shield-knight-key-art.webp",
-        "team": "5 人",
-        "context": "麦考瑞大学毕业项目，历时两个学期（Games Project A & B，COMP3150 / COMP3151）。",
+        "team": {
+          "zh-CN": "5 人",
+          "en": "5 people"
+        },
+        "context": {
+          "zh-CN": "麦考瑞大学毕业项目，历时两个学期（Games Project A & B，COMP3150 / COMP3151）。",
+          "en": "Macquarie University capstone completed over two semesters (Games Project A & B, COMP3150 / COMP3151)."
+        },
         "gameplay": [
-          "两名玩家分别操控剑骑士和盾骑士。一人负责进攻，另一人保护队伍。遇到敌人时可以交换剑盾，也能配合发动双人技能。",
-          "每次挑战都要穿过四个会变化的地牢关卡。两人需要一起探索、适应不同的房间和敌人，最终迎战地牢守卫。"
+          {
+            "zh-CN": "两名玩家分别操控剑骑士和盾骑士。一人负责进攻，另一人保护队伍。遇到敌人时可以交换剑盾，也能配合发动双人技能。",
+            "en": "Players control the Sword Knight and Shield Knight. One attacks while the other protects the team. They can swap weapons during an encounter and work together to trigger joint abilities."
+          },
+          {
+            "zh-CN": "每次挑战都要穿过四个会变化的地牢关卡。两人需要一起探索、适应不同的房间和敌人，最终迎战地牢守卫。",
+            "en": "Each run takes the pair through four changing dungeon levels. They explore together, adapt to different rooms and enemies, and face the dungeon guardian."
+          }
         ],
-        "contribution": "我负责 3D 美术和动画，并用 Unity / C# 实现首领战的核心机制与双人协作系统。",
+        "contribution": {
+          "zh-CN": "我负责 3D 美术和动画，并用 Unity / C# 实现首领战的核心机制与双人协作系统。",
+          "en": "I was responsible for 3D art and animation and implemented the core boss fight mechanics and two-player co-op systems in Unity and C#."
+        },
         "controls": [
-          { "input": "左摇杆 / 右摇杆", "action": "移动 / 瞄准" },
-          { "input": "R2 / RT", "action": "攻击或防御" },
-          { "input": "L2 / LT", "action": "发动双人技能" },
-          { "input": "方块 / X", "action": "交换剑盾" }
+          {
+            "input": {
+              "zh-CN": "左摇杆 / 右摇杆",
+              "en": "Left stick / Right stick"
+            },
+            "action": {
+              "zh-CN": "移动 / 瞄准",
+              "en": "Move / Aim"
+            }
+          },
+          {
+            "input": "R2 / RT",
+            "action": {
+              "zh-CN": "攻击或防御",
+              "en": "Attack or defend"
+            }
+          },
+          {
+            "input": "L2 / LT",
+            "action": {
+              "zh-CN": "发动双人技能",
+              "en": "Trigger a joint ability"
+            }
+          },
+          {
+            "input": {
+              "zh-CN": "方块 / X",
+              "en": "Square / X"
+            },
+            "action": {
+              "zh-CN": "交换剑盾",
+              "en": "Swap sword and shield"
+            }
+          }
         ],
         "collaborators": [
-          { "name": "Joshua Martin" },
-          { "name": "Mark Dino" },
-          { "name": "Junjing Zhang" },
-          { "name": "Jinze Lei" },
-          { "name": "Stephen Tsai" },
-          { "name": "Sujin Kang", "role": "音乐" }
+          {
+            "name": "Joshua Martin"
+          },
+          {
+            "name": "Mark Dino"
+          },
+          {
+            "name": "Junjing Zhang"
+          },
+          {
+            "name": "Jinze Lei"
+          },
+          {
+            "name": "Stephen Tsai"
+          },
+          {
+            "name": "Sujin Kang",
+            "role": {
+              "zh-CN": "音乐",
+              "en": "Music"
+            }
+          }
         ],
         "links": [
           {
-            "label": "制作团队页面",
+            "label": {
+              "zh-CN": "制作团队页面",
+              "en": "Development team page"
+            },
             "url": "https://joshuadmartin.itch.io/sword-knight-shield-knight"
           }
         ],
@@ -115,36 +269,66 @@
             "image": "images/games/screenshots/sword-knight-shield-knight-hallway.webp",
             "width": 1600,
             "height": 938,
-            "alt": "持盾骑士举盾挡住红色光束，持剑骑士站在地牢另一侧",
-            "caption": "地牢攻防"
+            "alt": {
+              "zh-CN": "持盾骑士举盾挡住红色光束，持剑骑士站在地牢另一侧",
+              "en": "The Shield Knight blocks a red beam while the Sword Knight stands across the dungeon"
+            },
+            "caption": {
+              "zh-CN": "地牢攻防",
+              "en": "Attacking and defending in the dungeon"
+            }
           },
           {
             "image": "images/games/screenshots/sword-knight-shield-knight-combat.webp",
             "width": 1600,
             "height": 894,
-            "alt": "持剑和持盾的骑士在俯视角地牢房间中迎战敌人",
-            "caption": "双人迎敌"
+            "alt": {
+              "zh-CN": "持剑和持盾的骑士在俯视角地牢房间中迎战敌人",
+              "en": "The Sword Knight and Shield Knight fight enemies in a top-down dungeon room"
+            },
+            "caption": {
+              "zh-CN": "双人迎敌",
+              "en": "Co-op combat"
+            }
           },
           {
             "image": "images/games/screenshots/sword-knight-shield-knight-encounter.webp",
             "width": 1600,
             "height": 972,
-            "alt": "两名骑士在被红光照亮的地牢房间里遭遇大型敌人",
-            "caption": "地牢遭遇战"
+            "alt": {
+              "zh-CN": "两名骑士在被红光照亮的地牢房间里遭遇大型敌人",
+              "en": "Two knights face a large enemy in a dungeon room lit in red"
+            },
+            "caption": {
+              "zh-CN": "地牢遭遇战",
+              "en": "Dungeon encounter"
+            }
           },
           {
             "image": "images/games/screenshots/sword-knight-shield-knight-knights.webp",
             "width": 1032,
             "height": 809,
-            "alt": "地砖上发光的骑士与剑盾图案特写",
-            "caption": "骑士特写"
+            "alt": {
+              "zh-CN": "地砖上发光的骑士与剑盾图案特写",
+              "en": "Close-up of a glowing knight and sword-and-shield motif on the dungeon floor"
+            },
+            "caption": {
+              "zh-CN": "骑士特写",
+              "en": "Knight close-up"
+            }
           },
           {
             "image": "images/games/screenshots/sword-knight-shield-knight-key-art.webp",
             "width": 1600,
             "height": 499,
-            "alt": "红蓝两名骑士拿着剑盾，背后是游戏标题和敌人的剪影",
-            "caption": "官方宣传图"
+            "alt": {
+              "zh-CN": "红蓝两名骑士拿着剑盾，背后是游戏标题和敌人的剪影",
+              "en": "Red and blue knights hold a sword and shield in front of the game title and enemy silhouettes"
+            },
+            "caption": {
+              "zh-CN": "官方宣传图",
+              "en": "Official key art"
+            }
           }
         ]
       }
@@ -153,37 +337,100 @@
       "title": "BIOROVER",
       "type": "game",
       "slug": "biorover",
-      "status": "已发布",
-      "category": "科幻解谜 · 合作作品",
-      "description": "火星殖民地早已废弃，你是一台仍在运转的探测车。用车载相机观察地形，循着沙丘间传来的熟悉信号寻找源头。",
+      "status": {
+        "zh-CN": "已发布",
+        "en": "Released"
+      },
+      "category": {
+        "zh-CN": "科幻解谜 · 合作作品",
+        "en": "Sci-fi puzzle · Team project"
+      },
+      "description": {
+        "zh-CN": "火星殖民地早已废弃，你是一台仍在运转的探测车。用车载相机观察地形，循着沙丘间传来的熟悉信号寻找源头。",
+        "en": "You are a rover still operating in a long-abandoned Martian colony. Survey the terrain with your onboard camera and trace a familiar signal coming from the dunes."
+      },
       "backgroundImage": "images/games/biorover.webp",
       "imageWidth": 630,
       "imageHeight": 500,
-      "imageAlt": "BIOROVER 封面上的颗粒状兽首和火星探索字样",
-      "linkLabel": "在 itch.io 试玩",
+      "imageAlt": {
+        "zh-CN": "BIOROVER 封面上的颗粒状兽首和火星探索字样",
+        "en": "BIOROVER cover art with a grainy animal head and Mars exploration lettering"
+      },
+      "linkLabel": {
+        "zh-CN": "在 itch.io 试玩",
+        "en": "Play on itch.io"
+      },
       "link": "https://tosatxu.itch.io/biorover",
       "details": {
-        "platform": "浏览器（HTML5）",
+        "platform": {
+          "zh-CN": "浏览器（HTML5）",
+          "en": "Web browser (HTML5)"
+        },
         "engine": "Unity",
-        "role": "共同制作",
-        "team": "3 人",
+        "role": {
+          "zh-CN": "共同制作",
+          "en": "Co-developer"
+        },
+        "team": {
+          "zh-CN": "3 人",
+          "en": "3 people"
+        },
         "jam": {
           "name": "MACS/MAGE Jam Finale 2026",
           "url": "https://itch.io/jam/macsmage-jam-2026/rate/4491567"
         },
         "gameplay": [
-          "你操控一台使用有机计算系统的火星探测车。在废弃的殖民地，一道似曾相识的信号从沙丘深处传来。循着线索找到源头，看看火星是否还留有人类的踪迹。",
-          "转动探测车，用车载相机查看前方，也可以用铲子摄取脚下的东西。一次游玩约 10–15 分钟。"
+          {
+            "zh-CN": "你操控一台使用有机计算系统的火星探测车。在废弃的殖民地，一道似曾相识的信号从沙丘深处传来。循着线索找到源头，看看火星是否还留有人类的踪迹。",
+            "en": "You control a Mars rover with an organic computing system. In the abandoned colony, a familiar signal emerges from deep within the dunes. Follow the clues to its source and see if any trace of humanity remains on Mars."
+          },
+          {
+            "zh-CN": "转动探测车，用车载相机查看前方，也可以用铲子摄取脚下的东西。一次游玩约 10–15 分钟。",
+            "en": "Turn the rover and look ahead with the onboard camera, or use the shovel to collect something beneath it. A playthrough takes about 10–15 minutes."
+          }
         ],
         "controls": [
-          { "input": "屏幕方向按钮", "action": "前进或转向" },
-          { "input": "相机按钮", "action": "查看前方" },
-          { "input": "铲子按钮", "action": "摄取探测车当前位置的东西" }
+          {
+            "input": {
+              "zh-CN": "屏幕方向按钮",
+              "en": "On-screen direction buttons"
+            },
+            "action": {
+              "zh-CN": "前进或转向",
+              "en": "Drive forward or turn"
+            }
+          },
+          {
+            "input": {
+              "zh-CN": "相机按钮",
+              "en": "Camera button"
+            },
+            "action": {
+              "zh-CN": "查看前方",
+              "en": "Look ahead"
+            }
+          },
+          {
+            "input": {
+              "zh-CN": "铲子按钮",
+              "en": "Shovel button"
+            },
+            "action": {
+              "zh-CN": "摄取探测车当前位置的东西",
+              "en": "Collect material beneath the rover"
+            }
+          }
         ],
         "collaborators": [
-          { "name": "DSSWORDS" },
-          { "name": "TosatXu" },
-          { "name": "AizWar" }
+          {
+            "name": "DSSWORDS"
+          },
+          {
+            "name": "TosatXu"
+          },
+          {
+            "name": "AizWar"
+          }
         ]
       }
     },
@@ -191,51 +438,138 @@
       "title": "The Marionette",
       "type": "game",
       "slug": "the-marionette",
-      "status": "已发布",
-      "category": "炼金模拟 · 负责程序",
-      "description": "经营一家炼金小店，替前来求助的客人唤回逝去的亲人。从挑选材料到控制火候，最后喂下多少药水也由你决定。",
+      "status": {
+        "zh-CN": "已发布",
+        "en": "Released"
+      },
+      "category": {
+        "zh-CN": "炼金模拟 · 负责程序",
+        "en": "Alchemy simulation · Programming"
+      },
+      "description": {
+        "zh-CN": "经营一家炼金小店，替前来求助的客人唤回逝去的亲人。从挑选材料到控制火候，最后喂下多少药水也由你决定。",
+        "en": "Run a small alchemy shop and help your customers bring back loved ones who have died. Choose the ingredients, control the heat, and decide how much potion to give them."
+      },
       "backgroundImage": "images/games/the-marionette.webp",
       "imageWidth": 630,
       "imageHeight": 500,
-      "imageAlt": "The Marionette 封面上被烛火照亮的人偶",
-      "linkLabel": "在 itch.io 试玩",
+      "imageAlt": {
+        "zh-CN": "The Marionette 封面上被烛火照亮的人偶",
+        "en": "A candlelit puppet on the cover of The Marionette"
+      },
+      "linkLabel": {
+        "zh-CN": "在 itch.io 试玩",
+        "en": "Play on itch.io"
+      },
       "link": "https://dsswords.itch.io/the-marionette",
       "details": {
-        "platform": "浏览器（HTML5）",
+        "platform": {
+          "zh-CN": "浏览器（HTML5）",
+          "en": "Web browser (HTML5)"
+        },
         "engine": "Unity",
-        "role": "程序开发",
-        "team": "4 人",
+        "role": {
+          "zh-CN": "程序开发",
+          "en": "Programmer"
+        },
+        "team": {
+          "zh-CN": "4 人",
+          "en": "4 people"
+        },
         "jam": {
           "name": "MQ REANIMATE Game Jam",
           "url": "https://itch.io/jam/mq-reanimate-game-jam/rate/4754751"
         },
         "gameplay": [
-          "客人来到你的炼金小店，希望再次见到逝去的亲人。读完对话后，你要选择材料，用机器调制药水。",
-          "从掌握火候到把握倒药时机，每一步都要亲手完成。最后让逝者服下合适的药量。"
+          {
+            "zh-CN": "客人来到你的炼金小店，希望再次见到逝去的亲人。读完对话后，你要选择材料，用机器调制药水。",
+            "en": "Customers come to your alchemy shop hoping to see their deceased loved ones again. Read the dialogue, choose your ingredients, and use the machine to brew a potion."
+          },
+          {
+            "zh-CN": "从掌握火候到把握倒药时机，每一步都要亲手完成。最后让逝者服下合适的药量。",
+            "en": "Control the heat and time each pour yourself, then give the deceased the right dose."
+          }
         ],
         "controls": [
-          { "input": "鼠标拖拽", "action": "移动材料并操作炼金机器" },
-          { "input": "鼠标左键", "action": "确认时机或倒药" },
-          { "input": "空格", "action": "继续对话" }
+          {
+            "input": {
+              "zh-CN": "鼠标拖拽",
+              "en": "Mouse drag"
+            },
+            "action": {
+              "zh-CN": "移动材料并操作炼金机器",
+              "en": "Move ingredients and operate the alchemy machine"
+            }
+          },
+          {
+            "input": {
+              "zh-CN": "鼠标左键",
+              "en": "Left mouse button"
+            },
+            "action": {
+              "zh-CN": "确认时机或倒药",
+              "en": "Confirm the timing or pour the potion"
+            }
+          },
+          {
+            "input": {
+              "zh-CN": "空格",
+              "en": "Spacebar"
+            },
+            "action": {
+              "zh-CN": "继续对话",
+              "en": "Continue the dialogue"
+            }
+          }
         ],
         "collaborators": [
-          { "name": "DSSWORDS", "role": "程序" },
-          { "name": "TosatXu", "role": "设计" },
-          { "name": "leviofliccat", "role": "美术" },
-          { "name": "bunchofrandomletters", "role": "音乐与音效" }
+          {
+            "name": "DSSWORDS",
+            "role": {
+              "zh-CN": "程序",
+              "en": "Programming"
+            }
+          },
+          {
+            "name": "TosatXu",
+            "role": {
+              "zh-CN": "设计",
+              "en": "Design"
+            }
+          },
+          {
+            "name": "leviofliccat",
+            "role": {
+              "zh-CN": "美术",
+              "en": "Art"
+            }
+          },
+          {
+            "name": "bunchofrandomletters",
+            "role": {
+              "zh-CN": "音乐与音效",
+              "en": "Music and sound effects"
+            }
+          }
         ],
         "screenshots": [
           {
             "image": "images/games/screenshots/the-marionette.webp",
             "width": 1253,
             "height": 701,
-            "alt": "一位母亲在炼金店里向玩家求助的对话画面"
+            "alt": {
+              "zh-CN": "一位母亲在炼金店里向玩家求助的对话画面",
+              "en": "Dialogue in which a mother asks for help at the alchemy shop"
+            }
           },
           {
             "image": "images/games/screenshots/the-marionette-2.webp",
             "width": 1246,
             "height": 701,
-            "alt": "放着炼金材料、坩埚和配方卷轴的操作界面"
+            "alt": {
+              "zh-CN": "放着炼金材料、坩埚和配方卷轴的操作界面",
+              "en": "The alchemy interface with ingredients, a cauldron, and a recipe scroll"
+            }
           }
         ]
       }
@@ -244,23 +578,53 @@
       "title": "Death Daisy",
       "type": "game",
       "slug": "death-daisy",
-      "status": "已发布",
-      "category": "太空生存射击 · 合作作品",
-      "description": "转动舰炮，击碎四面八方涌来的小行星。积累经验、升级飞船，看看自己能在下一波乱石中撑多久。",
+      "status": {
+        "zh-CN": "已发布",
+        "en": "Released"
+      },
+      "category": {
+        "zh-CN": "太空生存射击 · 合作作品",
+        "en": "Space survival shooter · Team project"
+      },
+      "description": {
+        "zh-CN": "转动舰炮，击碎四面八方涌来的小行星。积累经验、升级飞船，看看自己能在下一波乱石中撑多久。",
+        "en": "Rotate your turret and blast asteroids coming from all directions. Gain experience, upgrade your ship, and see how long you can survive the next wave."
+      },
       "backgroundImage": "images/games/death-daisy.webp",
       "imageWidth": 966,
       "imageHeight": 835,
-      "imageAlt": "Death Daisy 的像素飞船和星空",
-      "linkLabel": "在 itch.io 试玩",
+      "imageAlt": {
+        "zh-CN": "Death Daisy 的像素飞船和星空",
+        "en": "Death Daisy's pixel-art spaceship against a starfield"
+      },
+      "linkLabel": {
+        "zh-CN": "在 itch.io 试玩",
+        "en": "Play on itch.io"
+      },
       "link": "https://dsswords.itch.io/death-daisy",
       "details": {
-        "platform": "浏览器（HTML5）",
+        "platform": {
+          "zh-CN": "浏览器（HTML5）",
+          "en": "Web browser (HTML5)"
+        },
         "engine": "Unity",
-        "role": "共同制作",
-        "team": "3 人",
+        "role": {
+          "zh-CN": "共同制作",
+          "en": "Co-developer"
+        },
+        "team": {
+          "zh-CN": "3 人",
+          "en": "3 people"
+        },
         "competitionResult": {
-          "award": "评委选择奖 · 第 1 名",
-          "summary": "Death Daisy 在 MACS/MAGE Jam Finale 2026 的「玩家选择奖」与「限制条件与主题运用」两项评审中均并列第 2 名。",
+          "award": {
+            "zh-CN": "评委选择奖 · 第 1 名",
+            "en": "Judges' Choice Award · 1st place"
+          },
+          "summary": {
+            "zh-CN": "Death Daisy 在 MACS/MAGE Jam Finale 2026 的「玩家选择奖」与「限制条件与主题运用」两项评审中均并列第 2 名。",
+            "en": "Death Daisy tied for second in both Players' Choice and Use of Limitation and Theme at the MACS/MAGE Jam Finale 2026."
+          },
           "url": "https://itch.io/jam/macsmage-jam-2026/results"
         },
         "jam": {
@@ -268,17 +632,44 @@
           "url": "https://itch.io/jam/macsmage-jam-2026/rate/4493848"
         },
         "gameplay": [
-          "在太空中转动舰炮，击碎靠近的小行星。击碎岩石能获得经验，升级后可以选择随机出现的强化。",
-          "遇到稀有的 Lucky Daisy 时，还能额外拿到随机升级。活得越久，就有越多机会刷新自己的最高分。"
+          {
+            "zh-CN": "在太空中转动舰炮，击碎靠近的小行星。击碎岩石能获得经验，升级后可以选择随机出现的强化。",
+            "en": "Rotate your turret in space and blast approaching asteroids. Destroying rocks earns experience, and each level-up offers a random selection of upgrades."
+          },
+          {
+            "zh-CN": "遇到稀有的 Lucky Daisy 时，还能额外拿到随机升级。活得越久，就有越多机会刷新自己的最高分。",
+            "en": "Finding a rare Lucky Daisy grants an extra random upgrade. The longer you survive, the better your chance of beating your high score."
+          }
         ],
         "controls": [
-          { "input": "A / D", "action": "转动舰炮" },
-          { "input": "长按空格", "action": "持续射击" }
+          {
+            "input": "A / D",
+            "action": {
+              "zh-CN": "转动舰炮",
+              "en": "Rotate the turret"
+            }
+          },
+          {
+            "input": {
+              "zh-CN": "长按空格",
+              "en": "Hold Spacebar"
+            },
+            "action": {
+              "zh-CN": "持续射击",
+              "en": "Fire continuously"
+            }
+          }
         ],
         "collaborators": [
-          { "name": "DSSWORDS" },
-          { "name": "joshuadmartin" },
-          { "name": "TosatXu" }
+          {
+            "name": "DSSWORDS"
+          },
+          {
+            "name": "joshuadmartin"
+          },
+          {
+            "name": "TosatXu"
+          }
         ]
       }
     },
@@ -286,22 +677,52 @@
       "title": "Grid Snake",
       "type": "game",
       "slug": "grid-snake",
-      "status": "已发布",
-      "category": "复古街机",
-      "description": "带着贪吃蛇在方格间转弯觅食。每吃下一口，蛇身就长一截，给下一次转弯留下的空间也更少。",
+      "status": {
+        "zh-CN": "已发布",
+        "en": "Released"
+      },
+      "category": {
+        "zh-CN": "复古街机",
+        "en": "Retro arcade"
+      },
+      "description": {
+        "zh-CN": "带着贪吃蛇在方格间转弯觅食。每吃下一口，蛇身就长一截，给下一次转弯留下的空间也更少。",
+        "en": "Steer a snake around a grid in search of food. Every bite makes the snake longer and leaves a little less room for the next turn."
+      },
       "backgroundImage": "images/games/grid-snake.webp",
       "imageWidth": 920,
       "imageHeight": 920,
-      "imageAlt": "Grid Snake 的霓虹蛇身和苹果",
-      "linkLabel": "在 itch.io 试玩",
+      "imageAlt": {
+        "zh-CN": "Grid Snake 的霓虹蛇身和苹果",
+        "en": "Grid Snake's neon snake and apple"
+      },
+      "linkLabel": {
+        "zh-CN": "在 itch.io 试玩",
+        "en": "Play on itch.io"
+      },
       "link": "https://dsswords.itch.io/grid-snake",
       "details": {
-        "platform": "浏览器（HTML5）",
-        "role": "独立开发",
-        "team": "个人作品",
+        "platform": {
+          "zh-CN": "浏览器（HTML5）",
+          "en": "Web browser (HTML5)"
+        },
+        "role": {
+          "zh-CN": "独立开发",
+          "en": "Solo developer"
+        },
+        "team": {
+          "zh-CN": "个人作品",
+          "en": "Solo project"
+        },
         "gameplay": [
-          "在发光的方格里引导贪吃蛇觅食。每吃到一份食物，蛇身就长一截，可用的转弯空间也跟着变小。",
-          "随着蛇身越来越长，你得提早规划路线，给自己留下下一次转弯的空间。"
+          {
+            "zh-CN": "在发光的方格里引导贪吃蛇觅食。每吃到一份食物，蛇身就长一截，可用的转弯空间也跟着变小。",
+            "en": "Guide the snake through a glowing grid to find food. Each bite lengthens the snake and leaves less room to turn."
+          },
+          {
+            "zh-CN": "随着蛇身越来越长，你得提早规划路线，给自己留下下一次转弯的空间。",
+            "en": "As the snake grows, plan your route ahead so you still have space for the next turn."
+          }
         ]
       }
     },
@@ -309,26 +730,59 @@
       "title": "Stellar Haven",
       "type": "game",
       "slug": "stellar-haven",
-      "status": "已发布",
-      "category": "太空叙事冒险",
-      "description": "作为舰长，你肩负着一个物种延续下去的希望。航程中的每次抉择，都可能让故事走向不同的结局。",
+      "status": {
+        "zh-CN": "已发布",
+        "en": "Released"
+      },
+      "category": {
+        "zh-CN": "太空叙事冒险",
+        "en": "Space narrative adventure"
+      },
+      "description": {
+        "zh-CN": "作为舰长，你肩负着一个物种延续下去的希望。航程中的每次抉择，都可能让故事走向不同的结局。",
+        "en": "As captain, you carry a species' hopes for survival. Every choice you make on the voyage can send the story towards a different ending."
+      },
       "backgroundImage": "images/games/stellar-haven.webp",
       "imageWidth": 1000,
       "imageHeight": 667,
-      "imageAlt": "Stellar Haven 的飞船亮着橙色引擎驶向星系",
-      "linkLabel": "在 itch.io 试玩",
+      "imageAlt": {
+        "zh-CN": "Stellar Haven 的飞船亮着橙色引擎驶向星系",
+        "en": "A spaceship with glowing orange engines flies towards a galaxy in Stellar Haven"
+      },
+      "linkLabel": {
+        "zh-CN": "在 itch.io 试玩",
+        "en": "Play on itch.io"
+      },
       "link": "https://dsswords.itch.io/stellar-haven",
       "details": {
-        "platform": "浏览器（HTML5）",
-        "role": "独立开发",
-        "team": "个人作品",
+        "platform": {
+          "zh-CN": "浏览器（HTML5）",
+          "en": "Web browser (HTML5)"
+        },
+        "role": {
+          "zh-CN": "独立开发",
+          "en": "Solo developer"
+        },
+        "team": {
+          "zh-CN": "个人作品",
+          "en": "Solo project"
+        },
         "gameplay": [
-          "在这部太空视觉小说里，你以舰长的身份做决定。整段航程牵系着一个物种能否延续。",
-          "故事有多个结局。一次游玩可以看到一条故事线，重玩时选不同的选项，就能探索其他走向。"
+          {
+            "zh-CN": "在这部太空视觉小说里，你以舰长的身份做决定。整段航程牵系着一个物种能否延续。",
+            "en": "Make decisions as the captain in this sci-fi visual novel. The success of the voyage determines whether a species survives."
+          },
+          {
+            "zh-CN": "故事有多个结局。一次游玩可以看到一条故事线，重玩时选不同的选项，就能探索其他走向。",
+            "en": "The story has multiple endings. Each playthrough follows one branch, and making different choices on a replay reveals other outcomes."
+          }
         ],
         "links": [
           {
-            "label": "开发日志",
+            "label": {
+              "zh-CN": "开发日志",
+              "en": "Development log"
+            },
             "url": "https://dsswords.itch.io/stellar-haven/devlog/1110440/stellar-haven"
           }
         ]

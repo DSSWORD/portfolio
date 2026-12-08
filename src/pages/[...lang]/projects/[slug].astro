@@ -1,65 +1,86 @@
 ---
-import { getCollection } from 'astro:content';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import personal from '../../data/personal.json';
-import projects from '../../data/projects.json';
-
-interface ProjectDetails {
-  platform: string;
-  engine?: string;
-  role: string;
-  team?: string;
-  context?: string;
-  contribution?: string;
-  trailerId?: string;
-  trailerPoster?: string;
-  jam?: { name: string; url: string };
-  gameplay?: string[];
-  features?: { title: string; description: string }[];
-  competitionResult?: { award?: string; summary: string; url: string };
-  controls?: { input: string; action: string }[];
-  collaborators?: { name: string; role?: string }[];
-  links?: { label: string; url: string }[];
-  screenshots?: { image: string; width: number; height: number; alt: string; caption?: string }[];
-}
-
-interface Project {
-  type: string;
-  title: string;
-  slug?: string;
-  status?: string;
-  category: string;
-  description: string;
-  backgroundImage: string;
-  imageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
-  link: string;
-  linkLabel?: string;
-  sourceLabel?: string;
-  sourceUrl?: string;
-  details?: ProjectDetails;
-}
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import personal from '../../../data/personal.json';
+import projects from '../../../data/projects.json';
+import { getBlogPosts } from '../../../lib/blog';
+import { languageParam, localeFromParam, locales, localizedPath } from '../../../lib/i18n';
+import { projectText, type DetailedProject, type Project, type ProjectText } from '../../../lib/projects';
 
 interface Props {
-  project: Project & { slug: string; details: ProjectDetails };
+  project: DetailedProject;
 }
 
 export function getStaticPaths() {
   const entries: Project[] = projects.items;
-  return entries.flatMap((project) => {
+  return locales.flatMap((locale) => entries.flatMap((project) => {
     const { slug, details } = project;
     if (!slug || !details) return [];
-    return [{ params: { slug }, props: { project: { ...project, slug, details } } }];
-  });
+    return [{ params: { lang: languageParam(locale), slug }, props: { project: { ...project, slug, details } } }];
+  }));
 }
 
 const { project } = Astro.props;
 const { details } = project;
+const locale = localeFromParam(Astro.params.lang);
+const text = (value: ProjectText) => projectText(value, locale);
+const copy = {
+  'zh-CN': {
+    back: '返回作品集',
+    trailer: '播放预告片',
+    trailerTitle: (title: string) => `${title} 预告片`,
+    facts: '项目信息',
+    engine: '引擎',
+    platform: '平台',
+    genre: '类型',
+    role: '我的角色',
+    team: '团队规模',
+    context: '项目背景',
+    features: '主要功能',
+    play: '在 itch.io 试玩',
+    website: '访问官网',
+    source: '查看源码',
+    posts: '制作手记',
+    competition: '比赛成绩',
+    results: '查看 itch.io 公开榜单',
+    gameplay: '核心玩法',
+    contribution: '我的工作',
+    controls: '操作方式',
+    credits: '制作成员',
+    gameGallery: '游戏截图',
+    productGallery: '产品截图',
+    originalImage: (alt: string) => `查看原图 · ${alt}`,
+  },
+  en: {
+    back: 'Back to portfolio',
+    trailer: 'Play trailer',
+    trailerTitle: (title: string) => `${title} trailer`,
+    facts: 'Project information',
+    engine: 'Engine',
+    platform: 'Platform',
+    genre: 'Genre',
+    role: 'My role',
+    team: 'Team size',
+    context: 'Project context',
+    features: 'Key features',
+    play: 'Play on itch.io',
+    website: 'Visit website',
+    source: 'View source',
+    posts: 'Development notes',
+    competition: 'Competition results',
+    results: 'View public results on itch.io',
+    gameplay: 'Core gameplay',
+    contribution: 'My contribution',
+    controls: 'Controls',
+    credits: 'Credits',
+    gameGallery: 'Game screenshots',
+    productGallery: 'Product screenshots',
+    originalImage: (alt: string) => `View full-size image · ${alt}`,
+  },
+}[locale];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const isGame = project.type === 'game';
-const backHref = `${base}projects/#projects-${isGame ? 'game' : 'web'}`;
-const genre = project.category.split(' · ')[0];
+const backHref = localizedPath(locale, `projects/#projects-${isGame ? 'game' : 'web'}`);
+const genre = text(project.category).split(' · ')[0];
 const screenshots = details.screenshots ?? [];
 const hero = screenshots.find(({ image }) => image === details.trailerPoster) ?? screenshots[0] ?? {
   image: project.backgroundImage,
@@ -71,28 +92,27 @@ const gallery = details.trailerId ? screenshots : screenshots.slice(1);
 const trailerUrl = details.trailerId
   ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(details.trailerId)}?autoplay=1&playsinline=1`
   : undefined;
-const projectPosts = (await getCollection('blog', ({ data }) => data.project === project.slug))
-  .sort((left, right) => right.data.published.getTime() - left.data.published.getTime());
+const projectPosts = (await getBlogPosts(locale)).filter(({ entry }) => entry.data.project === project.slug);
 ---
 
-<SiteLayout title={`${project.title} · ${personal.name}`} description={project.description} section="projects">
+<SiteLayout title={`${project.title} · ${personal.name}`} description={text(project.description)} section="projects" locale={locale}>
   <main id="main" class="shell game-detail">
     <a class="back-link" href={backHref}>
-      <span aria-hidden="true">←</span> 返回作品集
+      <span aria-hidden="true">←</span> {copy.back}
     </a>
 
     <header class="game-intro">
       <div class="game-title">
         <h1>{project.title}</h1>
-        {project.status && <span class="release-status">{project.status}</span>}
+        {project.status && <span class="release-status">{text(project.status)}</span>}
       </div>
-      <p class="description">{project.description}</p>
+      <p class="description">{text(project.description)}</p>
     </header>
 
     <figure class="game-cover">
       <img
         src={base + hero.image}
-        alt={hero.alt}
+        alt={text(hero.alt)}
         width={hero.width}
         height={hero.height}
         fetchpriority="high"
@@ -101,21 +121,21 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
         <button
           type="button"
           class="trailer-play"
-          aria-label="播放预告片"
-          title="播放预告片"
+          aria-label={copy.trailer}
+          title={copy.trailer}
           data-play-trailer={trailerUrl}
-          data-player-title={`${project.title} 预告片`}
+          data-player-title={copy.trailerTitle(project.title)}
         ></button>
       )}
     </figure>
 
-    <dl class="game-facts" aria-label="项目信息">
-      {details.engine && <div><dt>引擎</dt><dd>{details.engine}</dd></div>}
-      <div><dt>平台</dt><dd>{details.platform}</dd></div>
-      <div><dt>类型</dt><dd>{genre}</dd></div>
-      <div><dt>我的角色</dt><dd>{details.role}</dd></div>
-      {details.team && <div><dt>团队规模</dt><dd>{details.team}</dd></div>}
-      {details.context && <div><dt>项目背景</dt><dd>{details.context}</dd></div>}
+    <dl class="game-facts" aria-label={copy.facts}>
+      {details.engine && <div><dt>{copy.engine}</dt><dd>{text(details.engine)}</dd></div>}
+      <div><dt>{copy.platform}</dt><dd>{text(details.platform)}</dd></div>
+      <div><dt>{copy.genre}</dt><dd>{genre}</dd></div>
+      <div><dt>{copy.role}</dt><dd>{text(details.role)}</dd></div>
+      {details.team && <div><dt>{copy.team}</dt><dd>{text(details.team)}</dd></div>}
+      {details.context && <div><dt>{copy.context}</dt><dd>{text(details.context)}</dd></div>}
       {details.jam && (
         <div>
           <dt>Game Jam</dt>
@@ -126,12 +146,12 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
 
     {details.features?.length ? (
       <section class="detail-panel" aria-labelledby="features-title">
-        <h2 id="features-title">主要功能</h2>
+        <h2 id="features-title">{copy.features}</h2>
         <dl class="feature-list">
           {details.features.map(({ title, description }) => (
             <div>
-              <dt>{title}</dt>
-              <dd>{description}</dd>
+              <dt>{text(title)}</dt>
+              <dd>{text(description)}</dd>
             </div>
           ))}
         </dl>
@@ -140,24 +160,24 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
 
     <div class="game-actions">
       <a class="primary-link" href={project.link}>
-        {project.linkLabel ?? (isGame ? '在 itch.io 试玩' : '访问官网')} <span aria-hidden="true">↗</span>
+        {text(project.linkLabel ?? (isGame ? copy.play : copy.website))} <span aria-hidden="true">↗</span>
       </a>
       {project.sourceUrl && (
-        <a class="secondary-link" href={project.sourceUrl}>{project.sourceLabel ?? '查看源码'} <span aria-hidden="true">↗</span></a>
+        <a class="secondary-link" href={project.sourceUrl}>{text(project.sourceLabel ?? copy.source)} <span aria-hidden="true">↗</span></a>
       )}
       {details.links?.map(({ label, url }) => (
-        <a class="secondary-link" href={url}>{label} <span aria-hidden="true">↗</span></a>
+        <a class="secondary-link" href={url}>{text(label)} <span aria-hidden="true">↗</span></a>
       ))}
     </div>
 
     {projectPosts.length > 0 && (
       <section class="detail-panel project-posts" aria-labelledby="project-posts-title">
-        <h2 id="project-posts-title">制作手记</h2>
+        <h2 id="project-posts-title">{copy.posts}</h2>
         <ul>
-          {projectPosts.map(({ id, data }) => (
+          {projectPosts.map(({ slug, entry, contentLocale }) => (
             <li>
-              <a href={`${base}blog/${id}/`}>
-                {data.title} <span aria-hidden="true">→</span>
+              <a href={localizedPath(locale, `blog/${slug}/`)} lang={contentLocale}>
+                {entry.data.title} <span aria-hidden="true">→</span>
               </a>
             </li>
           ))}
@@ -167,35 +187,35 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
 
     {details.competitionResult && (
       <section class="detail-panel competition-result" aria-labelledby="competition-title">
-        <h2 id="competition-title">比赛成绩</h2>
-        {details.competitionResult.award && <p class="competition-award">{details.competitionResult.award}</p>}
-        <p class="description">{details.competitionResult.summary}</p>
-        <a href={details.competitionResult.url}>查看 itch.io 公开榜单 <span aria-hidden="true">↗</span></a>
+        <h2 id="competition-title">{copy.competition}</h2>
+        {details.competitionResult.award && <p class="competition-award">{text(details.competitionResult.award)}</p>}
+        <p class="description">{text(details.competitionResult.summary)}</p>
+        <a href={details.competitionResult.url}>{copy.results} <span aria-hidden="true">↗</span></a>
       </section>
     )}
 
     {details.gameplay?.length ? (
       <section class="detail-panel" aria-labelledby="gameplay-title">
-        <h2 id="gameplay-title">核心玩法</h2>
+        <h2 id="gameplay-title">{copy.gameplay}</h2>
         <ul class="gameplay-list">
-          {details.gameplay.map((item) => <li>{item}</li>)}
+          {details.gameplay.map((item) => <li>{text(item)}</li>)}
         </ul>
       </section>
     ) : null}
 
     {details.contribution && (
       <section class="detail-panel" aria-labelledby="contribution-title">
-        <h2 id="contribution-title">我的工作</h2>
-        <p class="description">{details.contribution}</p>
+        <h2 id="contribution-title">{copy.contribution}</h2>
+        <p class="description">{text(details.contribution)}</p>
       </section>
     )}
 
     {details.controls?.length ? (
       <section class="detail-panel" aria-labelledby="controls-title">
-        <h2 id="controls-title">操作方式</h2>
+        <h2 id="controls-title">{copy.controls}</h2>
         <dl class="control-list">
           {details.controls.map(({ input, action }) => (
-            <div><dt><kbd>{input}</kbd></dt><dd>{action}</dd></div>
+            <div><dt><kbd>{text(input)}</kbd></dt><dd>{text(action)}</dd></div>
           ))}
         </dl>
       </section>
@@ -203,12 +223,12 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
 
     {details.collaborators?.length ? (
       <section class="detail-panel" aria-labelledby="credits-title">
-        <h2 id="credits-title">制作成员</h2>
+        <h2 id="credits-title">{copy.credits}</h2>
         <ul class="credit-list">
           {details.collaborators.map(({ name, role }) => (
             <li>
               <span>{name}</span>
-              {role && <small>{role}</small>}
+              {role && <small>{text(role)}</small>}
             </li>
           ))}
         </ul>
@@ -217,15 +237,15 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
 
     {gallery.length > 0 && (
       <section class="detail-panel" aria-labelledby="gallery-title">
-        <h2 id="gallery-title">{isGame ? '游戏截图' : '产品截图'}</h2>
+        <h2 id="gallery-title">{isGame ? copy.gameGallery : copy.productGallery}</h2>
         <ul class="game-gallery">
           {gallery.map(({ image, width, height, alt, caption }) => (
             <li>
               <figure>
-                <a href={base + image} target="_blank" rel="noopener" aria-label={`查看原图 · ${alt}`}>
-                  <img src={base + image} alt={alt} width={width} height={height} loading="lazy" />
+                <a href={base + image} target="_blank" rel="noopener" aria-label={copy.originalImage(text(alt))}>
+                  <img src={base + image} alt={text(alt)} width={width} height={height} loading="lazy" />
                 </a>
-                {caption && <figcaption>{caption}</figcaption>}
+                {caption && <figcaption>{text(caption)}</figcaption>}
               </figure>
             </li>
           ))}
@@ -244,7 +264,7 @@ const projectPosts = (await getCollection('blog', ({ data }) => data.project ===
 
       const player = document.createElement('iframe');
       player.src = source;
-      player.title = button.dataset.playerTitle ?? '游戏预告片';
+      player.title = button.dataset.playerTitle ?? button.title;
       player.allow = 'autoplay; encrypted-media; picture-in-picture';
       player.allowFullscreen = true;
       player.referrerPolicy = 'strict-origin-when-cross-origin';

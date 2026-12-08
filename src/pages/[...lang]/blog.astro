@@ -1,33 +1,38 @@
 ---
-import { getCollection } from 'astro:content';
-import EmptySection from '../components/EmptySection.astro';
-import SiteLayout from '../layouts/SiteLayout.astro';
-import personal from '../data/personal.json';
+import EmptySection from '../../components/EmptySection.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import personal from '../../data/personal.json';
+import { getBlogPosts, formatBlogDate } from '../../lib/blog';
+import { languageParam, localeFromParam, locales, localizedPath } from '../../lib/i18n';
 
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: languageParam(locale) } }));
+}
+
+const locale = localeFromParam(Astro.params.lang);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const description = '制作手记与项目复盘。';
-const dateFormat = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
-const posts = (await getCollection('blog')).sort(
-  (first, second) => second.data.published.valueOf() - first.data.published.valueOf(),
-);
+const copy = locale === 'en'
+  ? { title: 'Blog', description: 'Development notes and project retrospectives.', emptyMessage: 'No posts yet.' }
+  : { title: '博客', description: '制作手记与项目复盘。', emptyMessage: '还没有发布文章。' };
+const posts = await getBlogPosts(locale);
 ---
 
 {posts.length ? (
-  <SiteLayout title={`博客 · ${personal.name}`} description={description} section="blog">
+  <SiteLayout title={`${copy.title} · ${personal.name}`} description={copy.description} section="blog" locale={locale}>
     <main id="main" class="shell blog-list">
       <header>
-        <h1>博客</h1>
-        <p class="description">{description}</p>
+        <h1>{copy.title}</h1>
+        <p class="description">{copy.description}</p>
       </header>
       <ul>
-        {posts.map(({ id, data }) => (
+        {posts.map(({ slug, entry: { data }, contentLocale }) => (
           <li>
-            <a class="post-card" href={`${base}blog/${id}/`}>
+            <a class="post-card" href={localizedPath(locale, `blog/${slug}/`)}>
               <img src={base + data.image} alt="" loading="lazy" decoding="async" />
               <div class="post-card-copy">
-                <time datetime={data.published.toISOString().slice(0, 10)}>{dateFormat.format(data.published)}</time>
-                <h2>{data.title}</h2>
-                <p class="description">{data.description}</p>
+                <time datetime={data.published.toISOString().slice(0, 10)}>{formatBlogDate(data.published, locale)}</time>
+                <h2 lang={contentLocale}>{data.title}</h2>
+                <p class="description" lang={contentLocale}>{data.description}</p>
               </div>
               <span class="post-card-arrow" aria-hidden="true">→</span>
             </a>
@@ -37,7 +42,7 @@ const posts = (await getCollection('blog')).sort(
     </main>
   </SiteLayout>
 ) : (
-  <EmptySection title="博客" description={description} section="blog" emptyMessage="还没有发布文章。" />
+  <EmptySection title={copy.title} description={copy.description} section="blog" emptyMessage={copy.emptyMessage} locale={locale} />
 )}
 
 <style>

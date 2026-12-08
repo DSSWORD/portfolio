@@ -1,0 +1,167 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import personal from '../../data/personal.json';
+import projects from '../../data/projects.json';
+import { languageParam, localeFromParam, locales, localizedPath } from '../../lib/i18n';
+import { projectText, type Project, type ProjectText } from '../../lib/projects';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: languageParam(locale) } }));
+}
+
+const locale = localeFromParam(Astro.params.lang);
+const text = (value: ProjectText) => projectText(value, locale);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const entries: Project[] = projects.items;
+const copy = {
+  'zh-CN': {
+    title: '作品集',
+    description: '我参与制作的网页和游戏。',
+    categories: '作品分类',
+    web: '网页',
+    games: '游戏',
+    emptyWeb: '暂无网页作品。',
+    emptyGames: '暂无游戏作品。',
+    viewDetails: '查看详情',
+    detailsFor: (title: string) => `查看 ${title} 详情`,
+    openProject: (title: string) => `打开 ${title}`,
+    website: '作品官网',
+    source: '查看源码',
+  },
+  en: {
+    title: 'Portfolio',
+    description: 'Web projects and games I helped create.',
+    categories: 'Project categories',
+    web: 'Web',
+    games: 'Games',
+    emptyWeb: 'No web projects yet.',
+    emptyGames: 'No games yet.',
+    viewDetails: 'View details',
+    detailsFor: (title: string) => `View details for ${title}`,
+    openProject: (title: string) => `Open ${title}`,
+    website: 'Project website',
+    source: 'View source',
+  },
+}[locale];
+const projectGroups = [
+  { type: 'web', label: copy.web, empty: copy.emptyWeb },
+  { type: 'game', label: copy.games, empty: copy.emptyGames },
+];
+---
+
+<SiteLayout title={`${copy.title} · ${personal.name}`} description={copy.description} section="projects" locale={locale}>
+  <main id="main" class="shell">
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <header class="projects-heading">
+        <h1 id="projects-title">{copy.title}</h1>
+        <p class="description">{copy.description}</p>
+        <nav class="project-jumps" aria-label={copy.categories}>
+          {projectGroups.map(({ type, label }) => (
+            <a href={`#projects-${type}`}>{label}</a>
+          ))}
+        </nav>
+      </header>
+      {projectGroups.map(({ type, label, empty }) => {
+        const groupProjects = entries.filter((project) => (project.type ?? 'web') === type);
+        return (
+          <section class="project-group" aria-labelledby={`projects-${type}`}>
+            <h2 id={`projects-${type}`} class="project-group-title">{label}</h2>
+            {groupProjects.length > 0 ? (
+              <div class:list={['grid gap-6', { 'game-projects': type === 'game' }]}>
+                {groupProjects.map((project) => {
+                  const detailHref = project.slug && project.details
+                    ? localizedPath(locale, `projects/${project.slug}/`)
+                    : undefined;
+                  const Card = detailHref ? 'a' : 'article';
+                  const Preview = detailHref ? 'div' : 'a';
+                  return (
+                    <Card
+                      class="project-card"
+                      href={detailHref}
+                      aria-label={detailHref ? copy.detailsFor(project.title) : undefined}
+                    >
+                      <Preview
+                        class="project-preview"
+                        href={detailHref ? undefined : project.link}
+                        aria-label={detailHref ? undefined : copy.openProject(project.title)}
+                      >
+                        <img
+                          src={base + project.backgroundImage}
+                          alt={text(project.imageAlt)}
+                          width={project.imageWidth}
+                          height={project.imageHeight}
+                          loading="lazy"
+                        />
+                      </Preview>
+                      <div class="project-copy">
+                        <p class="project-category">{text(project.category)}</p>
+                        <h3 class="project-title">{project.title}</h3>
+                        <p class="description">{text(project.description)}</p>
+                        {detailHref ? (
+                          <span class="project-links detail-label">{copy.viewDetails} <span aria-hidden="true">→</span></span>
+                        ) : (
+                          <div class="project-links flex flex-wrap items-center gap-5">
+                            <a href={project.link}>{text(project.linkLabel ?? copy.website)} <span aria-hidden="true">↗</span></a>
+                            {project.sourceUrl && (
+                              <a href={project.sourceUrl}>{text(project.sourceLabel ?? copy.source)} <span aria-hidden="true">↗</span></a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </Card>
+                  );
+                })}
+              </div>
+            ) : (
+              <p class="project-group-empty">{empty}</p>
+            )}
+          </section>
+        );
+      })}
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .projects-heading {
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .projects-heading h1 {
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    letter-spacing: -.04em;
+    margin-bottom: .75rem;
+  }
+
+  .project-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1rem;
+  }
+
+  .project-jumps a {
+    padding: .5rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+  }
+
+  .project-jumps a:hover {
+    border-color: var(--accent);
+  }
+
+  .project-group-title {
+    scroll-margin-top: 1rem;
+  }
+
+  a.project-card:hover,
+  a.project-card:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .detail-label {
+    color: var(--accent);
+  }
+</style>

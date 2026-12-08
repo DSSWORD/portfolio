@@ -1,0 +1,11 @@
+{
+  "location": "Sydney",
+  "heroRole": "Game Design · Game Development",
+  "bio": "Here you’ll find the web projects and games I’ve made on my own and with teams. Try Tend or pick a game to play in your browser.",
+  "skills": ["Game design", "Game development", "Unity", "Browser games", "Web development"],
+  "experience": [
+    { "project": "The Marionette", "role": "Game programming", "detail": "Handled programming for the team’s alchemy simulation game in Unity." },
+    { "project": "BIOROVER", "role": "Collaborative development", "detail": "Worked with the team on a puzzle game about exploring Mars." },
+    { "project": "Tend", "role": "Web development", "detail": "Built a tool that brings quick notes, tasks, and a calendar together." }
+  ]
+}
