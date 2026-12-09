@@ -16,7 +16,7 @@ const entries: Project[] = projects.items;
 const copy = {
   'zh-CN': {
     title: '作品集',
-    description: '我参与制作的网页和游戏。',
+    description: '我参与制作的游戏和网页。',
     categories: '作品分类',
     web: '网页',
     games: '游戏',
@@ -30,7 +30,7 @@ const copy = {
   },
   en: {
     title: 'Portfolio',
-    description: 'Web projects and games I helped create.',
+    description: 'Games and web projects I helped create.',
     categories: 'Project categories',
     web: 'Web',
     games: 'Games',
@@ -44,8 +44,8 @@ const copy = {
   },
 }[locale];
 const projectGroups = [
-  { type: 'web', label: copy.web, empty: copy.emptyWeb },
   { type: 'game', label: copy.games, empty: copy.emptyGames },
+  { type: 'web', label: copy.web, empty: copy.emptyWeb },
 ];
 ---
 

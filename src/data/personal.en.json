@@ -1,6 +1,10 @@
 {
   "location": "Sydney",
-  "heroRole": "Game Design · Game Development",
-  "bio": "Here you’ll find the web projects and games I’ve made on my own and with teams. Try Tend or pick a game to play in your browser.",
-  "skills": ["Game design", "Game development", "Unity", "Browser games", "Web development"]
+  "heroRole": "Game Design · Programming · 3D Art",
+  "bio": "I make games in Sydney across design, Unity programming, and 3D art. On my Macquarie University capstone, Sword Knight Shield Knight, I led 3D art and built the boss fight and two-player co-op systems. Death Daisy, made with my game jam team, won first place in the Judges’ Choice Award.",
+  "skills": [
+    { "group": "Design", "items": ["Gameplay design", "Branching narrative", "Game jam prototyping"] },
+    { "group": "Programming", "items": ["Unity", "C#", "Browser games", "Web development"] },
+    { "group": "Art", "items": ["3D art", "Animation"] }
+  ]
 }

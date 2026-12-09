@@ -24,7 +24,9 @@ const projectEntries: Project[] = projects.items;
 const gameProjects = projectEntries.filter(({ type }) => type === 'game');
 const webProjects = projectEntries.filter(({ type }) => type !== 'game');
 const experienceProjects = [...gameProjects, ...webProjects];
-const featured = gameProjects.find(({ title }) => title === 'Stellar Haven') ?? gameProjects[0] ?? projectEntries[0];
+const featuredProjects = projectEntries.filter(({ featured }) => featured);
+const sectionCover = featuredProjects.flatMap(({ details }) => details?.screenshots ?? [])[0]?.image
+  ?? (gameProjects[0] ?? projectEntries[0])?.backgroundImage;
 const gameLibraryCount = gameLibrary.length + steamLibrary.games.length;
 const libraryPreviews = steamLibrary.games.filter(({ cover }) => cover).slice(0, 3);
 const blogPosts = await getBlogPosts(locale);
@@ -46,7 +48,7 @@ const sections = [
     title: labels.projects,
     description: english ? 'Games and web projects I helped make' : '我参与开发的游戏与网页',
     summary: `${gameCount(gameProjects.length)} · ${webCount}`,
-    cover: featured?.backgroundImage,
+    cover: sectionCover,
   },
   {
     path: 'blog',
@@ -61,12 +63,6 @@ const sections = [
     description: english ? 'Games I’ve played and my impressions' : '我玩过的游戏和游玩感受',
     summary: gameLibraryCount ? gameCount(gameLibraryCount) : english ? 'No play records yet' : '暂无游戏记录',
     previews: libraryPreviews,
-  },
-  {
-    path: 'research',
-    title: labels.research,
-    description: english ? 'Player research and game design studies' : '玩家研究和游戏设计调研',
-    summary: english ? 'No research projects yet' : '暂无调研项目',
   },
 ];
 ---
@@ -94,6 +90,28 @@ const sections = [
         </div>
       </div>
     </section>
+    {featuredProjects.length > 0 && (
+      <section class="featured" aria-labelledby="featured-title">
+        <h2 id="featured-title">{english ? 'Featured Work' : '精选作品'}</h2>
+        <ul class="featured-grid">
+          {featuredProjects.map(({ title, slug, details, link, backgroundImage, imageWidth, imageHeight, category }) => {
+            const award = details?.competitionResult?.award;
+            return (
+              <li>
+                <a class="featured-card" href={slug && details ? localizedPath(locale, `projects/${slug}/`) : link}>
+                  <img src={base + backgroundImage} alt="" width={imageWidth} height={imageHeight} loading="lazy" />
+                  <div class="featured-copy">
+                    <span class:list={['featured-badge', { award }]}>{projectText(award ?? category, locale)}</span>
+                    <h3>{title}</h3>
+                    {details?.role && <p>{projectText(details.role, locale)}</p>}
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
     <section id="projects" class="home-sections" aria-label={english ? 'Site sections' : '网站栏目'}>
       {sections.map(({ id, path, title, description, summary, cover, previews, latest }) => (
         <a id={id} class="section-card" href={localizedPath(locale, `${path}/`)}>
@@ -116,9 +134,18 @@ const sections = [
     <section class="home-about" aria-label={english ? 'Skills and experience' : '技能和经历'}>
       <div class="about-panel">
         <h2>{english ? 'Skills and Tools' : '技能与引擎'}</h2>
-        <ul class="skill-list">
-          {profile.skills.map((skill) => <li>{skill}</li>)}
-        </ul>
+        <dl class="skill-groups">
+          {profile.skills.map(({ group, items }) => (
+            <div>
+              <dt>{group}</dt>
+              <dd>
+                <ul class="skill-list">
+                  {items.map((skill) => <li>{skill}</li>)}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
       <div class="about-panel">
         <h2 id="project-experience">{english ? 'Project Experience' : '项目经历'}</h2>
@@ -146,9 +173,46 @@ const sections = [
 
 <style>
   .profile { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+  .featured { padding-top: clamp(1.75rem, 4vw, 3rem); }
+  .featured h2 { margin-bottom: 1rem; font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+  .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .featured-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #181b27;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .featured-card:hover, .featured-card:focus-visible {
+    border-color: var(--accent);
+    background: #1f2131;
+  }
+  .featured-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 315 / 250;
+    object-fit: cover;
+    background: #10121b;
+    border-bottom: 1px solid var(--line);
+  }
+  .featured-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: .45rem; padding: 1.1rem 1.25rem 1.3rem; }
+  .featured-badge {
+    padding: .18rem .55rem;
+    color: var(--muted);
+    background: #202332;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    font-size: .78rem;
+  }
+  .featured-badge.award { color: #201d33; background: var(--accent); border-color: var(--accent); font-weight: 650; }
+  .featured-copy h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); letter-spacing: -.02em; line-height: 1.2; }
+  .featured-copy p { color: var(--accent); font-size: .88rem; line-height: 1.55; }
   .home-sections, .home-about { display: grid; gap: 1rem; }
   .home-sections {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-top: clamp(1.75rem, 4vw, 3rem);
     scroll-margin-top: 1rem;
   }
@@ -202,6 +266,8 @@ const sections = [
   .home-about { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-block: 1.3rem clamp(2.5rem, 6vw, 4.5rem); }
   .about-panel { padding: clamp(1.25rem, 3vw, 1.75rem); }
   .about-panel h2 { margin-bottom: 1rem; }
+  .skill-groups > div + div { margin-top: 1rem; }
+  .skill-groups dt { margin-bottom: .5rem; color: var(--accent); font-size: .84rem; font-weight: 600; }
   .skill-list { display: flex; flex-wrap: wrap; gap: .5rem; }
   .skill-list li {
     padding: .38rem .65rem;
@@ -221,12 +287,16 @@ const sections = [
 
   @media (max-width: 850px) {
     .home-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-sections .section-card:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .featured-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
     .home-sections, .home-about { grid-template-columns: minmax(0, 1fr); }
     .section-card { min-height: 8.4rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .section-card { transition: none; }
+    .section-card, .featured-card { transition: none; }
   }
 </style>

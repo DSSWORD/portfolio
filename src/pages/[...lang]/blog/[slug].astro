@@ -31,7 +31,7 @@ const copy = locale === 'en'
   : { back: '返回博客', image: '查看原图', project: '查看作品详情', fallback: '这篇文章目前仅提供英文版。' };
 ---
 
-<SiteLayout title={`${title} · ${personal.name}`} description={description} section="blog" locale={locale}>
+<SiteLayout title={`${title} · ${personal.name}`} description={description} section="blog" locale={locale} image={image}>
   <main id="main" class="shell blog-article">
     <article>
       <a class="article-back" href={localizedPath(locale, 'blog/')}><span aria-hidden="true">←</span> {copy.back}</a>

@@ -46,6 +46,7 @@ const copy = {
     contribution: '我的工作',
     controls: '操作方式',
     credits: '制作成员',
+    me: '我',
     gameGallery: '游戏截图',
     productGallery: '产品截图',
     originalImage: (alt: string) => `查看原图 · ${alt}`,
@@ -72,6 +73,7 @@ const copy = {
     contribution: 'My contribution',
     controls: 'Controls',
     credits: 'Credits',
+    me: 'Me',
     gameGallery: 'Game screenshots',
     productGallery: 'Product screenshots',
     originalImage: (alt: string) => `View full-size image · ${alt}`,
@@ -95,7 +97,7 @@ const trailerUrl = details.trailerId
 const projectPosts = (await getBlogPosts(locale)).filter(({ entry }) => entry.data.project === project.slug);
 ---
 
-<SiteLayout title={`${project.title} · ${personal.name}`} description={text(project.description)} section="projects" locale={locale}>
+<SiteLayout title={`${project.title} · ${personal.name}`} description={text(project.description)} section="projects" locale={locale} image={hero.image}>
   <main id="main" class="shell game-detail">
     <a class="back-link" href={backHref}>
       <span aria-hidden="true">←</span> {copy.back}
@@ -225,9 +227,10 @@ const projectPosts = (await getBlogPosts(locale)).filter(({ entry }) => entry.da
       <section class="detail-panel" aria-labelledby="credits-title">
         <h2 id="credits-title">{copy.credits}</h2>
         <ul class="credit-list">
-          {details.collaborators.map(({ name, role }) => (
-            <li>
+          {details.collaborators.map(({ name, role, me }) => (
+            <li class:list={{ me }}>
               <span>{name}</span>
+              {me && <em class="me-tag">{copy.me}</em>}
               {role && <small>{text(role)}</small>}
             </li>
           ))}
@@ -424,6 +427,16 @@ const projectPosts = (await getBlogPosts(locale)).filter(({ entry }) => entry.da
   }
   .credit-list span { color: var(--text); overflow-wrap: anywhere; }
   .credit-list small { font-size: .84rem; }
+  .credit-list .me span { font-weight: 650; }
+  .me-tag {
+    padding: .05rem .4rem;
+    color: #201d33;
+    background: var(--accent);
+    border-radius: .35rem;
+    font-size: .74rem;
+    font-style: normal;
+    font-weight: 650;
+  }
   .game-gallery {
     display: grid;
     gap: 1rem;

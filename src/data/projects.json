@@ -139,6 +139,7 @@
     },
     {
       "title": "Sword Knight Shield Knight",
+      "featured": true,
       "type": "game",
       "slug": "sword-knight-shield-knight",
       "status": {
@@ -432,7 +433,8 @@
         ],
         "collaborators": [
           {
-            "name": "DSSWORDS"
+            "name": "DSSWORDS",
+            "me": true
           },
           {
             "name": "TosatXu"
@@ -538,6 +540,7 @@
         "collaborators": [
           {
             "name": "DSSWORDS",
+            "me": true,
             "role": {
               "zh-CN": "程序",
               "en": "Programming"
@@ -589,9 +592,10 @@
     },
     {
       "title": "Death Daisy",
+      "featured": true,
       "experienceSummary": {
-        "zh-CN": "与团队合作开发太空生存射击游戏，在 MACS/MAGE Jam Finale 2026 的玩家选择奖和限制条件与主题运用两项均并列第二。",
-        "en": "Co-developed a space survival shooter that tied for second in both public voting categories at the MACS/MAGE Jam Finale 2026."
+        "zh-CN": "与团队合作开发太空生存射击游戏，获 MACS/MAGE Jam Finale 2026 评委选择奖第 1 名，玩家选择奖和限制条件与主题运用两项也都并列第 2。",
+        "en": "Co-developed a space survival shooter that won first place in the Judges’ Choice Award at the MACS/MAGE Jam Finale 2026 and tied for second in both Players’ Choice and Use of Limitation and Theme."
       },
       "type": "game",
       "slug": "death-daisy",
@@ -679,7 +683,8 @@
         ],
         "collaborators": [
           {
-            "name": "DSSWORDS"
+            "name": "DSSWORDS",
+            "me": true
           },
           {
             "name": "joshuadmartin"
@@ -749,6 +754,7 @@
     },
     {
       "title": "Stellar Haven",
+      "featured": true,
       "experienceSummary": {
         "zh-CN": "独立开发太空视觉小说，玩家以舰长身份做出选择，探索不同故事分支和结局。",
         "en": "Developed a sci-fi visual novel with branching storylines and endings shaped by the player’s decisions as captain."

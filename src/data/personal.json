@@ -1,12 +1,16 @@
 {
   "name": "DSSWORD",
   "location": "悉尼",
-  "heroRole": "游戏策划 · 游戏开发",
-  "bio": "这里收录了我做的网页和游戏，有独立作品，也有和团队一起完成的项目。你可以体验 Tend，或挑一款游戏在浏览器里玩。",
+  "heroRole": "游戏策划 · 程序 · 3D 美术",
+  "bio": "我在悉尼做游戏，参与过策划、Unity 程序和 3D 美术。在麦考瑞大学的毕业项目 Sword Knight Shield Knight 中，我担任 3D 美术负责人，并实现了首领战和双人合作系统。和团队一起做的 Death Daisy 拿到了 Game Jam 评委选择奖第 1 名。",
   "photo": "images/dssword.png",
   "github": "https://github.com/DSSWORD",
   "itch": "https://dsswords.itch.io/",
   "steam": "https://steamcommunity.com/profiles/76561198835472763/",
   "email": "gutjz3377@outlook.com",
-  "skills": ["游戏策划", "游戏开发", "Unity", "浏览器游戏", "网页开发"]
+  "skills": [
+    { "group": "策划", "items": ["玩法设计", "分支叙事", "Game Jam 快速原型"] },
+    { "group": "程序", "items": ["Unity", "C#", "浏览器游戏", "网页开发"] },
+    { "group": "美术", "items": ["3D 美术", "动画"] }
+  ]
 }

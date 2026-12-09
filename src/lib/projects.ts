@@ -16,7 +16,7 @@ interface ProjectDetails {
   features?: { title: ProjectText; description: ProjectText }[];
   competitionResult?: { award?: ProjectText; summary: ProjectText; url: string };
   controls?: { input: ProjectText; action: ProjectText }[];
-  collaborators?: { name: string; role?: ProjectText }[];
+  collaborators?: { name: string; role?: ProjectText; me?: boolean }[];
   links?: { label: ProjectText; url: string }[];
   screenshots?: { image: string; width: number; height: number; alt: ProjectText; caption?: ProjectText }[];
 }
@@ -25,6 +25,7 @@ export interface Project {
   type: string;
   title: string;
   slug?: string;
+  featured?: boolean;
   status?: ProjectText;
   category: ProjectText;
   description: ProjectText;
