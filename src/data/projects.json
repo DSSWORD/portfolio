@@ -611,12 +611,12 @@
         "zh-CN": "转动舰炮，击碎四面八方涌来的小行星。积累经验、升级飞船，看看自己能在下一波乱石中撑多久。",
         "en": "Rotate your turret and blast asteroids coming from all directions. Gain experience, upgrade your ship, and see how long you can survive the next wave."
       },
-      "backgroundImage": "images/games/death-daisy.webp",
-      "imageWidth": 966,
-      "imageHeight": 835,
+      "backgroundImage": "images/games/death-daisy-trailer.jpg",
+      "imageWidth": 1280,
+      "imageHeight": 720,
       "imageAlt": {
-        "zh-CN": "Death Daisy 的像素飞船和星空",
-        "en": "Death Daisy's pixel-art spaceship against a starfield"
+        "zh-CN": "Death Daisy 宣传图，星空中的像素飞船下方写着评委选择奖第一名",
+        "en": "Death Daisy artwork with a pixel spaceship and the text Judges’ Choice #1"
       },
       "linkLabel": {
         "zh-CN": "在 itch.io 试玩",
