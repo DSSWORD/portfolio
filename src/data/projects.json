@@ -625,6 +625,15 @@
       "link": "https://dsswords.itch.io/death-daisy",
       "details": {
         "trailerId": "9Hqio0cfQfg",
+        "trailerPoster": {
+          "image": "images/games/death-daisy-trailer.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": {
+            "zh-CN": "Death Daisy 宣传图，星空中的像素飞船下方写着评委选择奖第一名",
+            "en": "Death Daisy trailer artwork with a pixel spaceship and the text Judges’ Choice #1"
+          }
+        },
         "platform": {
           "zh-CN": "浏览器（HTML5）",
           "en": "Web browser (HTML5)"

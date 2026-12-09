@@ -84,7 +84,10 @@ const isGame = project.type === 'game';
 const backHref = localizedPath(locale, `projects/#projects-${isGame ? 'game' : 'web'}`);
 const genre = text(project.category).split(' · ')[0];
 const screenshots = details.screenshots ?? [];
-const hero = screenshots.find(({ image }) => image === details.trailerPoster) ?? screenshots[0] ?? {
+const trailerPoster = typeof details.trailerPoster === 'string'
+  ? screenshots.find(({ image }) => image === details.trailerPoster)
+  : details.trailerPoster;
+const hero = trailerPoster ?? screenshots[0] ?? {
   image: project.backgroundImage,
   width: project.imageWidth,
   height: project.imageHeight,

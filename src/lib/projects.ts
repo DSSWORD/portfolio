@@ -2,6 +2,13 @@ import type { Locale } from './i18n';
 
 export type ProjectText = string | Record<Locale, string>;
 
+interface ProjectImage {
+  image: string;
+  width: number;
+  height: number;
+  alt: ProjectText;
+}
+
 interface ProjectDetails {
   platform: ProjectText;
   engine?: ProjectText;
@@ -10,7 +17,7 @@ interface ProjectDetails {
   context?: ProjectText;
   contribution?: ProjectText;
   trailerId?: string;
-  trailerPoster?: string;
+  trailerPoster?: string | ProjectImage;
   jam?: { name: string; url: string };
   gameplay?: ProjectText[];
   features?: { title: ProjectText; description: ProjectText }[];
@@ -18,7 +25,7 @@ interface ProjectDetails {
   controls?: { input: ProjectText; action: ProjectText }[];
   collaborators?: { name: string; role?: ProjectText; me?: boolean }[];
   links?: { label: ProjectText; url: string }[];
-  screenshots?: { image: string; width: number; height: number; alt: ProjectText; caption?: ProjectText }[];
+  screenshots?: (ProjectImage & { caption?: ProjectText })[];
 }
 
 export interface Project {
