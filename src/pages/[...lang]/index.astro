@@ -8,6 +8,7 @@ import gameLibrary from '../../data/games.json';
 import steamLibrary from '../../data/steam-games.json';
 import { getBlogPosts } from '../../lib/blog';
 import { languageParam, localeFromParam, locales, localizedPath, sectionLabels } from '../../lib/i18n';
+import { projectText, type Project } from '../../lib/projects';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { lang: languageParam(locale) } }));
@@ -19,9 +20,11 @@ const profile = english ? { ...personal, ...personalEnglish } : personal;
 const labels = sectionLabels[locale];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const title = `${profile.name} · ${profile.heroRole}`;
-const gameProjects = projects.items.filter(({ type }) => type === 'game');
-const webProjectCount = projects.items.length - gameProjects.length;
-const featured = gameProjects.find(({ title }) => title === 'Stellar Haven') ?? gameProjects[0] ?? projects.items[0];
+const projectEntries: Project[] = projects.items;
+const gameProjects = projectEntries.filter(({ type }) => type === 'game');
+const webProjects = projectEntries.filter(({ type }) => type !== 'game');
+const experienceProjects = [...gameProjects, ...webProjects];
+const featured = gameProjects.find(({ title }) => title === 'Stellar Haven') ?? gameProjects[0] ?? projectEntries[0];
 const gameLibraryCount = gameLibrary.length + steamLibrary.games.length;
 const libraryPreviews = steamLibrary.games.filter(({ cover }) => cover).slice(0, 3);
 const blogPosts = await getBlogPosts(locale);
@@ -30,8 +33,8 @@ const gameCount = (count: number) => english
   ? `${count} ${count === 1 ? 'game' : 'games'}`
   : `${count} 款游戏`;
 const webCount = english
-  ? `${webProjectCount} web ${webProjectCount === 1 ? 'project' : 'projects'}`
-  : `${webProjectCount} 个网页`;
+  ? `${webProjects.length} web ${webProjects.length === 1 ? 'project' : 'projects'}`
+  : `${webProjects.length} 个网页`;
 const articleCount = english
   ? `${blogPosts.length} ${blogPosts.length === 1 ? 'article' : 'articles'}`
   : `${blogPosts.length} 篇文章`;
@@ -118,14 +121,23 @@ const sections = [
         </ul>
       </div>
       <div class="about-panel">
-        <h2>{english ? 'Project Experience' : '项目经历'}</h2>
+        <h2 id="project-experience">{english ? 'Project Experience' : '项目经历'}</h2>
         <ul class="experience-list">
-          {profile.experience.map(({ project, role, detail }) => (
-            <li>
-              <h3>{project} <span>{role}</span></h3>
-              <p>{detail}</p>
-            </li>
-          ))}
+          {experienceProjects.map((project) => {
+            const { title, slug, details, experienceSummary, description } = project;
+            const href = slug && details ? localizedPath(locale, `projects/${slug}/`) : undefined;
+            const role = details?.role;
+            const summary = experienceSummary ?? details?.contribution ?? description;
+            return (
+              <li>
+                <h3>
+                  {href ? <a href={href}>{title}</a> : title}
+                  {role && <span>{projectText(role, locale)}</span>}
+                </h3>
+                <p>{projectText(summary, locale)}</p>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
@@ -187,7 +199,7 @@ const sections = [
   .library-previews { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
   .library-previews img { width: 2.65rem; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .3rem; }
   .section-card small { margin-top: auto; padding-top: .8rem; color: var(--muted); font-size: .8rem; }
-  .home-about { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 1.3rem clamp(2.5rem, 6vw, 4.5rem); }
+  .home-about { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-block: 1.3rem clamp(2.5rem, 6vw, 4.5rem); }
   .about-panel { padding: clamp(1.25rem, 3vw, 1.75rem); }
   .about-panel h2 { margin-bottom: 1rem; }
   .skill-list { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -201,8 +213,10 @@ const sections = [
   }
   .experience-list { padding-left: 1rem; border-left: 1px solid var(--line); }
   .experience-list li + li { margin-top: .95rem; }
-  .experience-list h3 { font-size: .98rem; }
-  .experience-list h3 span { margin-left: .35em; color: var(--accent); font-weight: 500; font-size: .8rem; }
+  .experience-list h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; font-size: .98rem; }
+  .experience-list h3 a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .2em; }
+  .experience-list h3 a:hover, .experience-list h3 a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+  .experience-list h3 span { color: var(--accent); font-weight: 500; font-size: .8rem; }
   .experience-list p { color: var(--muted); margin-top: .24rem; font-size: .88rem; line-height: 1.6; }
 
   @media (max-width: 850px) {

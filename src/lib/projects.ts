@@ -28,6 +28,7 @@ export interface Project {
   status?: ProjectText;
   category: ProjectText;
   description: ProjectText;
+  experienceSummary?: ProjectText;
   backgroundImage: string;
   imageAlt: ProjectText;
   imageWidth: number;

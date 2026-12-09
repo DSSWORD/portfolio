@@ -8,10 +8,5 @@
   "itch": "https://dsswords.itch.io/",
   "steam": "https://steamcommunity.com/profiles/76561198835472763/",
   "email": "gutjz3377@outlook.com",
-  "skills": ["游戏策划", "游戏开发", "Unity", "浏览器游戏", "网页开发"],
-  "experience": [
-    { "project": "The Marionette", "role": "游戏程序", "detail": "在团队中负责 Unity 炼金模拟游戏的程序开发。" },
-    { "project": "BIOROVER", "role": "合作开发", "detail": "与团队一起制作火星探索解谜游戏。" },
-    { "project": "Tend", "role": "网页开发", "detail": "开发了一个把随手记下的想法、待办和日历放在一起的工具。" }
-  ]
+  "skills": ["游戏策划", "游戏开发", "Unity", "浏览器游戏", "网页开发"]
 }
